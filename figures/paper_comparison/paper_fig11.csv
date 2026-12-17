@@ -1,0 +1,9 @@
+context,impl,tok_s
+2048,sdpa,94.1
+4096,sdpa,73.4
+8192,sdpa,51.2
+16384,sdpa,31.7
+2048,flex,115.1
+4096,flex,103.0
+8192,flex,85.5
+16384,flex,64.9

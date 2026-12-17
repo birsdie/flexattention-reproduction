@@ -1,0 +1,10 @@
+# Environment of the FlashAttention-3 baseline (Linux x86_64, NVIDIA GPU).
+# The prebuilt flash_attn_3 package needs PyTorch 2.9 or newer; 2.9.1 is the closest to
+# the 2.8.0 of the main environment. run.sh adds flash_attn_3 from PyTorch's package index.
+torch==2.9.1
+attn-gym==0.0.4
+numpy<3
+tabulate
+tqdm
+einops
+matplotlib

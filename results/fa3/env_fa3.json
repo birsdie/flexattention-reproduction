@@ -1,0 +1,16 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.5.1",
+  "flash_attn": "missing (ModuleNotFoundError)",
+  "flash_attn_3": "3.0.1",
+  "numpy": "2.5.5",
+  "attn_gym": "0.0.4",
+  "driver": "580.159.04, 700.00 W"
+}

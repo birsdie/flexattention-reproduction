@@ -1,0 +1,1 @@
+model,heads,impl,context,prompt_len,new_tokens,sample,total_s,decode_s,prefill_s,decode_tok_s,total_tok_s,authors_tok_s,compile_prefill,compile_s,peak_mem_gb,first_tokens,error

@@ -1,0 +1,22 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.4.0",
+  "sentencepiece": "0.2.3",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "2.7.0",
+  "driver": "580.159.04, 700.00 W",
+  "gpt_fast_commits": {
+    "sdpa": "32971d3129541c5bfb4f715abc33d1c5f408d204",
+    "flex": "7dd5661e2adf2edd6a1042a2732dcd3a94064ad8"
+  },
+  "models": {
+    "Mistral-7B": "mistralai/Mistral-7B-v0.1@27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "CodeLlama-7B": "codellama/CodeLlama-7b-Python-hf@d4178f5d2eead875e627ec487b23679266319b7f"
+  }
+}

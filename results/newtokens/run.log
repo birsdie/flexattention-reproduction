@@ -1,0 +1,635 @@
+::orx:: {"phase":"setup"}
+Sat Dec 12 11:36:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.04             Driver Version: 580.159.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   27C    P0             67W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+anyio==4.16.0
+attn_gym==0.0.4
+blobfile==4.0.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+contourpy==1.4.0
+cycler==0.12.1
+einops==0.8.2
+filelock==4.5.1
+flash_attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post2/flash_attn-2.8.3.post2%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl#sha256=61ab39b7038d6a05cb97664f3481a92ced300d11aa14529ae3b675300a99f5e6
+fonttools==4.69.1
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface_hub==2.7.0
+idna==3.22
+Jinja2==3.1.6
+kiwisolver==1.5.1
+lxml==6.2.1
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+networkx==3.7
+numpy==2.5.5
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+packaging==26.4
+pillow==13.0.0
+pycryptodomex==3.24.2
+pyparsing==3.3.3
+python-dateutil==4.0.0
+PyYAML==6.0.4
+regex==2026.12.10
+requests==2.34.2
+safetensors==0.8.0
+sentencepiece==0.2.3
+setuptools==84.2.1
+sympy==1.14.0
+tabulate==0.10.0
+tiktoken==0.14.0
+torch==2.8.0
+tqdm==4.70.1
+triton==3.4.0
+truststore==0.10.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+sources and checkpoints are kept in /home/omerkus/.cache/flexattn-repro/e2e
+results are kept in /home/omerkus/.cache/flexattn-repro/e2e/results-8e02214c4e95
+::orx:: {"phase": "fetch"}
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.4.0",
+  "sentencepiece": "0.2.3",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "2.7.0",
+  "driver": "580.159.04, 700.00 W"
+}
+ 
+files that differ between the two gpt-fast commits: ['eval.py', 'generate.py', 'model.py']
+::orx:: {"phase": "download_mistral7b"}
+::orx:: {"phase": "mistral7b", "step": 0, "of": 8, "unit": "runs"}
+
+=== Mistral-7B | sdpa | context 16384 | prompt 16320 + 64 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.48 seconds
+W1212 11:36:50.871000 75378 torch/fx/experimental/symbolic_shapes.py:6823] [0/0] _maybe_guard_rel() was called on non-relation expression Eq(s30, 1) | Eq(s30, 16384)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": -1, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 20.10352148000129, "decode_s": 8.443351169999005, "prefill_s": 11.660170310002286, "decode_tokens": 63, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28774, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 28748]}
+Compilation time: 20.10 seconds
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": 0, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 2.0659508139997342, "decode_s": 0.4988304100006644, "prefill_s": 1.5671204039990698, "decode_tokens": 63, "first_tokens": [492, 28747, 28714, 13, 284, 28725, 302, 28734, 455, 261, 13, 330, 28732, 28706, 13, 1170]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42306 characters]
+Time for inference 1: 2.07 sec total, 30.98 tokens/sec
+Bandwidth achieved: 440.52 GB/s
+FLOPS achieved: 112.77 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 1.9023842239985242, "decode_s": 0.4979557409988047, "prefill_s": 1.4044284829997196, "decode_tokens": 63, "first_tokens": [28715, 304, 272, 28732, 315, 28725, 28748, 597, 28723, 28758, 378, 28723, 28732, 28783, 28740, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42305 characters]
+Time for inference 2: 1.90 sec total, 33.64 tokens/sec
+Bandwidth achieved: 478.39 GB/s
+FLOPS achieved: 122.47 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 1.9014013699998031, "decode_s": 0.49742022399914276, "prefill_s": 1.4039811460006604, "decode_tokens": 63, "first_tokens": [28707, 28745, 28717, 28748, 277, 13, 317, 450, 28748, 287, 28722, 28750, 492, 732, 28723, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42305 characters]
+Time for inference 3: 1.90 sec total, 33.66 tokens/sec
+Bandwidth achieved: 478.63 GB/s
+FLOPS achieved: 122.53 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 1.901951266998367, "decode_s": 0.49740436200045224, "prefill_s": 1.4045469049979147, "decode_tokens": 63, "first_tokens": [28782, 28705, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 28750, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42294 characters]
+Time for inference 4: 1.90 sec total, 33.65 tokens/sec
+Bandwidth achieved: 478.50 GB/s
+FLOPS achieved: 122.49 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 1.9049211680012377, "decode_s": 0.4994453449999128, "prefill_s": 1.405475823001325, "decode_tokens": 63, "first_tokens": [28707, 492, 28717, 28740, 13, 298, 28723, 28725, 28739, 28706, 464, 261, 272, 287, 28711, 28783]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42305 characters]
+Time for inference 5: 1.91 sec total, 33.59 tokens/sec
+Bandwidth achieved: 477.75 GB/s
+FLOPS achieved: 122.30 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16320
+Generated tokens: 64
+Average tokens/sec: 33.10
+Memory used: 22.42 GB
+::orx:: {"step": 1}
+
+=== Mistral-7B | flex | context 16384 | prompt 16320 + 64 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.38 seconds
+@@E2E {"sample": -1, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 49.19182376000026, "decode_s": 9.895881098000245, "prefill_s": 39.295942662000016, "decode_tokens": 63, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28774, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 28748]}
+Compilation time: 49.19 seconds
+@@E2E {"sample": 0, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 0.9506485539986897, "decode_s": 0.39905406899924856, "prefill_s": 0.5515944849994412, "decode_tokens": 63, "first_tokens": [492, 28747, 28714, 13, 284, 28725, 302, 28734, 455, 261, 13, 330, 28732, 28706, 13, 1170]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42306 characters]
+Time for inference 1: 0.95 sec total, 67.31 tokens/sec
+Bandwidth achieved: 957.22 GB/s
+FLOPS achieved: 245.05 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 0.9517744349996065, "decode_s": 0.39885836699977517, "prefill_s": 0.5529160679998313, "decode_tokens": 63, "first_tokens": [28715, 304, 272, 28732, 315, 28725, 28748, 597, 28723, 28758, 378, 28723, 28732, 28783, 28740, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42305 characters]
+Time for inference 2: 0.95 sec total, 67.23 tokens/sec
+Bandwidth achieved: 956.10 GB/s
+FLOPS achieved: 244.76 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 0.9540828400004102, "decode_s": 0.3986665689990332, "prefill_s": 0.555416271001377, "decode_tokens": 63, "first_tokens": [28707, 28745, 28717, 28748, 277, 13, 317, 450, 28748, 287, 28722, 28750, 492, 732, 28723, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42306 characters]
+Time for inference 3: 0.95 sec total, 67.07 tokens/sec
+Bandwidth achieved: 953.78 GB/s
+FLOPS achieved: 244.17 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 0.9528963699995074, "decode_s": 0.3995416950001527, "prefill_s": 0.5533546749993548, "decode_tokens": 63, "first_tokens": [28782, 28705, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 28750, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42294 characters]
+Time for inference 4: 0.95 sec total, 67.15 tokens/sec
+Bandwidth achieved: 954.96 GB/s
+FLOPS achieved: 244.47 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16320, "new_tokens": 64, "max_seq_length": 16384, "total_s": 0.9531574419997924, "decode_s": 0.3989211209991481, "prefill_s": 0.5542363210006442, "decode_tokens": 63, "first_tokens": [28707, 492, 28717, 28740, 13, 298, 28723, 28725, 28739, 28706, 464, 261, 272, 287, 28711, 28783]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42305 characters]
+Time for inference 5: 0.95 sec total, 67.13 tokens/sec
+Bandwidth achieved: 954.70 GB/s
+FLOPS achieved: 244.40 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16320
+Generated tokens: 64
+Average tokens/sec: 67.18
+Memory used: 19.77 GB
+::orx:: {"step": 2}
+::orx:: {"row": "e2e", "m": {"config": "Mistral-7B 16k, 64 new", "model": "Mistral-7B", "context": 16384, "new_tokens": 64, "sdpa_tok_s": 126.51726812835606, "flex_tok_s": 157.92595749808527, "speedup": 1.2482561458556316, "total_speedup": 1.9961355529131988, "sdpa_prefill_s": 1.4045469049979147, "flex_prefill_s": 0.5533546749993548}}
+::orx:: {"m": {"printed_speedup": 1.9961355529131988}}
+
+=== Mistral-7B | sdpa | context 16384 | prompt 16256 + 128 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.44 seconds
+W1212 11:38:27.196000 76229 torch/fx/experimental/symbolic_shapes.py:6823] [0/0] _maybe_guard_rel() was called on non-relation expression Eq(s30, 1) | Eq(s30, 16384)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": -1, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 19.997840283000187, "decode_s": 8.562541114999476, "prefill_s": 11.43529916800071, "decode_tokens": 127, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28740, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 289]}
+Compilation time: 20.00 seconds
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": 0, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 2.5690838299997267, "decode_s": 1.0017460500002926, "prefill_s": 1.5673377799994341, "decode_tokens": 127, "first_tokens": [28715, 304, 272, 28732, 315, 28725, 28748, 597, 28723, 28758, 378, 28723, 28732, 28783, 28740, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42228 characters]
+Time for inference 1: 2.57 sec total, 49.82 tokens/sec
+Bandwidth achieved: 708.49 GB/s
+FLOPS achieved: 90.69 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 2.408481403999758, "decode_s": 1.002202021998528, "prefill_s": 1.4062793820012303, "decode_tokens": 127, "first_tokens": [28782, 28710, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 385, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42219 characters]
+Time for inference 2: 2.41 sec total, 53.14 tokens/sec
+Bandwidth achieved: 755.73 GB/s
+FLOPS achieved: 96.73 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 2.408677595998597, "decode_s": 1.0032835260008142, "prefill_s": 1.405394069997783, "decode_tokens": 127, "first_tokens": [362, 282, 28733, 28715, 28748, 28783, 28748, 13, 28793, 544, 28768, 28748, 28747, 2, 383, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42203 characters]
+Time for inference 3: 2.41 sec total, 53.14 tokens/sec
+Bandwidth achieved: 755.67 GB/s
+FLOPS achieved: 96.73 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 2.4067031429985946, "decode_s": 1.0019366390006326, "prefill_s": 1.404766503997962, "decode_tokens": 127, "first_tokens": [28750, 28707, 28728, 284, 28770, 28742, 28745, 28748, 28721, 28771, 28783, 28733, 485, 298, 28723, 464]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42232 characters]
+Time for inference 4: 2.41 sec total, 53.18 tokens/sec
+Bandwidth achieved: 756.29 GB/s
+FLOPS achieved: 96.81 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 2.4069539770007395, "decode_s": 1.0018101969999407, "prefill_s": 1.4051437800007989, "decode_tokens": 127, "first_tokens": [13, 28726, 285, 449, 28748, 28708, 442, 13, 315, 317, 291, 317, 28706, 264, 28734, 28715]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42219 characters]
+Time for inference 5: 2.41 sec total, 53.17 tokens/sec
+Bandwidth achieved: 756.21 GB/s
+FLOPS achieved: 96.80 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16256
+Generated tokens: 128
+Average tokens/sec: 52.49
+Memory used: 22.40 GB
+::orx:: {"step": 3}
+
+=== Mistral-7B | flex | context 16384 | prompt 16256 + 128 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.41 seconds
+@@E2E {"sample": -1, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 43.525870123999994, "decode_s": 9.244220672000665, "prefill_s": 34.28164945199933, "decode_tokens": 127, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28740, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 289]}
+Compilation time: 43.53 seconds
+@@E2E {"sample": 0, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 1.347482207000212, "decode_s": 0.8001573879992065, "prefill_s": 0.5473248190010054, "decode_tokens": 127, "first_tokens": [28715, 304, 272, 28732, 315, 28725, 28748, 597, 28723, 28758, 378, 28723, 28732, 28783, 28740, 317]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42227 characters]
+Time for inference 1: 1.35 sec total, 94.98 tokens/sec
+Bandwidth achieved: 1350.71 GB/s
+FLOPS achieved: 172.89 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 1.3488532069986832, "decode_s": 0.8010001469992858, "prefill_s": 0.5478530599993974, "decode_tokens": 127, "first_tokens": [28782, 28710, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 385, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42219 characters]
+Time for inference 2: 1.35 sec total, 94.88 tokens/sec
+Bandwidth achieved: 1349.34 GB/s
+FLOPS achieved: 172.72 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 1.3489891509998415, "decode_s": 0.8009538459991745, "prefill_s": 0.548035305000667, "decode_tokens": 127, "first_tokens": [362, 282, 28733, 28715, 28748, 28783, 28748, 28723, 28793, 544, 28768, 28748, 28747, 2, 383, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42201 characters]
+Time for inference 3: 1.35 sec total, 94.87 tokens/sec
+Bandwidth achieved: 1349.21 GB/s
+FLOPS achieved: 172.70 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 1.3444652070011216, "decode_s": 0.8003652389998024, "prefill_s": 0.5440999680013192, "decode_tokens": 127, "first_tokens": [28750, 28707, 28728, 284, 28770, 28742, 28745, 28748, 28721, 28771, 28783, 28733, 485, 298, 28723, 464]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42232 characters]
+Time for inference 4: 1.34 sec total, 95.19 tokens/sec
+Bandwidth achieved: 1353.75 GB/s
+FLOPS achieved: 173.28 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16256, "new_tokens": 128, "max_seq_length": 16384, "total_s": 1.3500495810003486, "decode_s": 0.8011822450007458, "prefill_s": 0.5488673359996028, "decode_tokens": 127, "first_tokens": [13, 28726, 285, 449, 28748, 28708, 442, 13, 422, 317, 291, 317, 28706, 264, 28734, 28715]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42219 characters]
+Time for inference 5: 1.35 sec total, 94.80 tokens/sec
+Bandwidth achieved: 1348.14 GB/s
+FLOPS achieved: 172.56 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16256
+Generated tokens: 128
+Average tokens/sec: 94.94
+Memory used: 19.76 GB
+::orx:: {"step": 4}
+::orx:: {"row": "e2e", "m": {"config": "Mistral-7B 16k, 128 new", "model": "Mistral-7B", "context": 16384, "new_tokens": 128, "sdpa_tok_s": 126.7545222487066, "flex_tok_s": 158.56094659433208, "speedup": 1.2509293063581408, "total_speedup": 1.7854723372224313, "sdpa_prefill_s": 1.405394069997783, "flex_prefill_s": 0.5478530599993974}}
+::orx:: {"m": {"printed_speedup": 1.7854723372224313}}
+
+=== Mistral-7B | sdpa | context 16384 | prompt 16128 + 256 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.50 seconds
+W1212 11:40:02.322000 76827 torch/fx/experimental/symbolic_shapes.py:6823] [0/0] _maybe_guard_rel() was called on non-relation expression Eq(s30, 1) | Eq(s30, 16384)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": -1, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 20.0388627680004, "decode_s": 8.408574072000192, "prefill_s": 11.630288696000207, "decode_tokens": 255, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28774, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 289]}
+Compilation time: 20.04 seconds
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": 0, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 3.6176404750003712, "decode_s": 2.00878474899946, "prefill_s": 1.608855726000911, "decode_tokens": 255, "first_tokens": [28782, 28710, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 385, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42084 characters]
+Time for inference 1: 3.62 sec total, 70.76 tokens/sec
+Bandwidth achieved: 1006.30 GB/s
+FLOPS achieved: 64.40 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 3.4064640430005966, "decode_s": 2.0104534380006953, "prefill_s": 1.3960106049999013, "decode_tokens": 255, "first_tokens": [28750, 28707, 28728, 284, 28770, 28742, 28745, 28748, 337, 28771, 28783, 28733, 485, 298, 323, 464]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42107 characters]
+Time for inference 2: 3.41 sec total, 75.15 tokens/sec
+Bandwidth achieved: 1068.68 GB/s
+FLOPS achieved: 68.40 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 3.4088421529995685, "decode_s": 2.009013053999297, "prefill_s": 1.3998290990002715, "decode_tokens": 255, "first_tokens": [28745, 28740, 369, 13, 523, 28723, 28766, 28920, 28927, 28749, 28717, 28783, 354, 28728, 28709, 28707]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42107 characters]
+Time for inference 3: 3.41 sec total, 75.09 tokens/sec
+Bandwidth achieved: 1067.94 GB/s
+FLOPS achieved: 68.35 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 3.4092348360009055, "decode_s": 2.0110061519990268, "prefill_s": 1.3982286840018787, "decode_tokens": 255, "first_tokens": [28750, 28712, 28727, 362, 262, 317, 302, 28721, 28748, 28715, 28709, 28757, 28705, 28715, 28767, 28715]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42119 characters]
+Time for inference 4: 3.41 sec total, 75.09 tokens/sec
+Bandwidth achieved: 1067.82 GB/s
+FLOPS achieved: 68.34 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 3.4148875330010924, "decode_s": 2.0102930150005704, "prefill_s": 1.404594518000522, "decode_tokens": 255, "first_tokens": [28750, 28725, 544, 511, 303, 28719, 1009, 325, 422, 363, 28728, 28771, 303, 28745, 28727, 28748]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42112 characters]
+Time for inference 5: 3.42 sec total, 74.96 tokens/sec
+Bandwidth achieved: 1066.05 GB/s
+FLOPS achieved: 68.23 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16128
+Generated tokens: 256
+Average tokens/sec: 74.21
+Memory used: 22.36 GB
+::orx:: {"step": 5}
+
+=== Mistral-7B | flex | context 16384 | prompt 16128 + 256 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.38 seconds
+@@E2E {"sample": -1, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 43.71280527899944, "decode_s": 10.648065063000104, "prefill_s": 33.064740215999336, "decode_tokens": 255, "first_tokens": [261, 422, 28757, 28728, 378, 28705, 28774, 28737, 28745, 28746, 28715, 889, 28713, 28737, 291, 289]}
+Compilation time: 43.71 seconds
+@@E2E {"sample": 0, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 2.1441754169991327, "decode_s": 1.6055624910004553, "prefill_s": 0.5386129259986774, "decode_tokens": 255, "first_tokens": [28782, 28710, 28715, 312, 28722, 28787, 298, 302, 28706, 28712, 28717, 2, 385, 28732, 28722, 28706]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42084 characters]
+Time for inference 1: 2.14 sec total, 119.38 tokens/sec
+Bandwidth achieved: 1697.75 GB/s
+FLOPS achieved: 108.66 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 2.139915343001121, "decode_s": 1.6044363569999405, "prefill_s": 0.5354789860011806, "decode_tokens": 255, "first_tokens": [28750, 28707, 28728, 284, 28770, 28742, 28745, 28748, 337, 28771, 28783, 28733, 485, 298, 323, 464]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42109 characters]
+Time for inference 2: 2.14 sec total, 119.62 tokens/sec
+Bandwidth achieved: 1701.13 GB/s
+FLOPS achieved: 108.87 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 2.145216541000991, "decode_s": 1.6040553120001277, "prefill_s": 0.5411612290008634, "decode_tokens": 255, "first_tokens": [28745, 28740, 369, 13, 523, 28723, 28766, 28920, 28927, 28749, 28717, 28783, 354, 28728, 28709, 28707]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42108 characters]
+Time for inference 3: 2.15 sec total, 119.32 tokens/sec
+Bandwidth achieved: 1696.95 GB/s
+FLOPS achieved: 108.60 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 2.1468067250007152, "decode_s": 1.6056526659995143, "prefill_s": 0.541154059001201, "decode_tokens": 255, "first_tokens": [28750, 28712, 28727, 362, 262, 317, 302, 28721, 28748, 28715, 28709, 28757, 28705, 28715, 28767, 28715]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42121 characters]
+Time for inference 4: 2.15 sec total, 119.24 tokens/sec
+Bandwidth achieved: 1695.69 GB/s
+FLOPS achieved: 108.52 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 16128, "new_tokens": 256, "max_seq_length": 16384, "total_s": 2.1432253300008597, "decode_s": 1.604969379000977, "prefill_s": 0.5382559509998828, "decode_tokens": 255, "first_tokens": [28750, 28725, 544, 511, 303, 28719, 1009, 325, 422, 363, 28728, 28771, 303, 28745, 28727, 28748]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [42112 characters]
+Time for inference 5: 2.14 sec total, 119.43 tokens/sec
+Bandwidth achieved: 1698.51 GB/s
+FLOPS achieved: 108.70 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 16128
+Generated tokens: 256
+Average tokens/sec: 119.40
+Memory used: 19.73 GB
+::orx:: {"step": 6}
+::orx:: {"row": "e2e", "m": {"config": "Mistral-7B 16k, 256 new", "model": "Mistral-7B", "context": 16384, "new_tokens": 256, "sdpa_tok_s": 126.84718003655186, "flex_tok_s": 158.8815358949255, "speedup": 1.2525429091063964, "total_speedup": 1.5898255426821146, "sdpa_prefill_s": 1.3998290990002715, "flex_prefill_s": 0.5386129259986774}}
+::orx:: {"m": {"printed_speedup": 1.5898255426821146}}
+
+=== Mistral-7B | sdpa | context 16384 | prompt 15360 + 1024 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.43 seconds
+W1212 11:41:46.537000 77391 torch/fx/experimental/symbolic_shapes.py:6823] [0/0] _maybe_guard_rel() was called on non-relation expression Eq(s30, 1) | Eq(s30, 16384)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": -1, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 26.170706427999903, "decode_s": 15.008788307999566, "prefill_s": 11.161918120000337, "decode_tokens": 1023, "first_tokens": [261, 422, 389, 28728, 378, 28705, 28740, 28737, 28745, 28723, 367, 889, 317, 28737, 291, 289]}
+Compilation time: 26.17 seconds
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+@@E2E {"sample": 0, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 9.517402487001164, "decode_s": 8.033725317000062, "prefill_s": 1.4836771700011013, "decode_tokens": 1023, "first_tokens": [28750, 28747, 28727, 28706, 28748, 317, 302, 28721, 317, 446, 28709, 28757, 28705, 28715, 28767, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41382 characters]
+Time for inference 1: 9.52 sec total, 107.59 tokens/sec
+Bandwidth achieved: 1530.06 GB/s
+FLOPS achieved: 24.48 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 9.378383527999176, "decode_s": 8.040159876998587, "prefill_s": 1.3382236510005896, "decode_tokens": 1023, "first_tokens": [28770, 13, 28750, 331, 290, 272, 28722, 28748, 264, 333, 278, 13, 317, 28740, 28725, 268]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41348 characters]
+Time for inference 2: 9.38 sec total, 109.18 tokens/sec
+Bandwidth achieved: 1552.75 GB/s
+FLOPS achieved: 24.84 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 9.37671955100086, "decode_s": 8.039598220999324, "prefill_s": 1.337121330001537, "decode_tokens": 1023, "first_tokens": [28740, 28718, 28728, 28714, 262, 298, 28725, 13, 28739, 261, 28725, 28782, 28705, 28806, 28733, 264]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41364 characters]
+Time for inference 3: 9.38 sec total, 109.20 tokens/sec
+Bandwidth achieved: 1553.02 GB/s
+FLOPS achieved: 24.85 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 9.381232338999325, "decode_s": 8.044356682001307, "prefill_s": 1.3368756569980178, "decode_tokens": 1023, "first_tokens": [28715, 369, 948, 317, 28740, 28729, 13, 281, 13, 427, 13, 28740, 28734, 732, 263, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41359 characters]
+Time for inference 4: 9.38 sec total, 109.15 tokens/sec
+Bandwidth achieved: 1552.28 GB/s
+FLOPS achieved: 24.84 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 9.37769293800011, "decode_s": 8.044662383999821, "prefill_s": 1.3330305540002882, "decode_tokens": 1023, "first_tokens": [28748, 28740, 1237, 272, 28711, 333, 13, 584, 13, 24994, 264, 408, 363, 28725, 28711, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41360 characters]
+Time for inference 5: 9.38 sec total, 109.19 tokens/sec
+Bandwidth achieved: 1552.86 GB/s
+FLOPS achieved: 24.85 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 15360
+Generated tokens: 1024
+Average tokens/sec: 108.86
+Memory used: 22.17 GB
+::orx:: {"step": 7}
+
+=== Mistral-7B | flex | context 16384 | prompt 15360 + 1024 new | compile_prefill=True
+config Mistral-7B changed with {'block_size': 16384}
+Using device=cuda
+Loading model ...
+Time to load model: 2.41 seconds
+@@E2E {"sample": -1, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 48.38509505500042, "decode_s": 14.86478502799946, "prefill_s": 33.52031002700096, "decode_tokens": 1023, "first_tokens": [261, 422, 389, 28728, 378, 28705, 28740, 28737, 28745, 28723, 367, 889, 317, 28737, 291, 289]}
+Compilation time: 48.39 seconds
+@@E2E {"sample": 0, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 6.924825853999209, "decode_s": 6.418086093999591, "prefill_s": 0.5067397599996184, "decode_tokens": 1023, "first_tokens": [28750, 28747, 28727, 28706, 28748, 317, 302, 28721, 317, 446, 28709, 28757, 28705, 28715, 28767, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41369 characters]
+Time for inference 1: 6.93 sec total, 147.87 tokens/sec
+Bandwidth achieved: 2102.89 GB/s
+FLOPS achieved: 33.65 TF/s
+
+@@E2E {"sample": 1, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 6.922528540000712, "decode_s": 6.417906169999696, "prefill_s": 0.504622370001016, "decode_tokens": 1023, "first_tokens": [28770, 13, 28750, 331, 290, 272, 28722, 28748, 264, 333, 278, 13, 317, 28740, 28725, 268]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41323 characters]
+Time for inference 2: 6.92 sec total, 147.92 tokens/sec
+Bandwidth achieved: 2103.59 GB/s
+FLOPS achieved: 33.66 TF/s
+
+@@E2E {"sample": 2, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 6.92551847499999, "decode_s": 6.4189997579997, "prefill_s": 0.50651871700029, "decode_tokens": 1023, "first_tokens": [28740, 28718, 28728, 28714, 262, 298, 28725, 13, 28739, 261, 28725, 28782, 28705, 28806, 28733, 264]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41353 characters]
+Time for inference 3: 6.93 sec total, 147.85 tokens/sec
+Bandwidth achieved: 2102.68 GB/s
+FLOPS achieved: 33.64 TF/s
+
+@@E2E {"sample": 3, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 6.925592843999766, "decode_s": 6.419021511999745, "prefill_s": 0.5065713320000214, "decode_tokens": 1023, "first_tokens": [28715, 369, 948, 317, 28740, 28729, 13, 281, 13, 427, 13, 28740, 28734, 732, 263, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41322 characters]
+Time for inference 4: 6.93 sec total, 147.85 tokens/sec
+Bandwidth achieved: 2102.66 GB/s
+FLOPS achieved: 33.64 TF/s
+
+@@E2E {"sample": 4, "prompt_len": 15360, "new_tokens": 1024, "max_seq_length": 16384, "total_s": 6.928044018000946, "decode_s": 6.419311323999864, "prefill_s": 0.5087326940010826, "decode_tokens": 1023, "first_tokens": [28748, 28740, 1237, 272, 28711, 333, 13, 584, 13, 24994, 264, 408, 363, 28725, 28711, 13]}
+� enche</irst	our twoions              arataysкоationourcess� herityies O was lorm g      abatch for Y__ |ionN�k bec��ent theirhinename +ub� ex�ish would byillindType other ex�intomeberth� overgh You whll thanfig asne bet�app�atch�Virst bu TundEUser�mentool j soanc the��ectро и comp fin�rivata/ ... [41350 characters]
+Time for inference 5: 6.93 sec total, 147.80 tokens/sec
+Bandwidth achieved: 2101.91 GB/s
+FLOPS achieved: 33.63 TF/s
+
+==========
+Batch Size: 1
+Prompt Length: 15360
+Generated tokens: 1024
+Average tokens/sec: 147.86
+Memory used: 19.62 GB
+::orx:: {"step": 8}
+::orx:: {"row": "e2e", "m": {"config": "Mistral-7B 16k, 1024 new", "model": "Mistral-7B", "context": 16384, "new_tokens": 1024, "sdpa_tok_s": 127.23627585150567, "flex_tok_s": 159.37062448477005, "speedup": 1.252556501030945, "total_speedup": 1.3541857483055504, "sdpa_prefill_s": 1.337121330001537, "flex_prefill_s": 0.5065713320000214}}
+::orx:: {"m": {"printed_speedup": 1.3541857483055504}}
+::orx:: {"phase": "summary"}
+::orx:: {"row": "by_new_tokens", "m": {"config": "Mistral-7B 16k, 64 new", "new_tokens": 64, "printed_speedup": 1.9961355529131988, "decode_speedup": 1.2482561458556316, "predicted_speedup": 2.0238708216109145}}
+::orx:: {"row": "claims", "m": {"claim": "Mistral-7B at 16k context, 64 new tokens", "paper": "2.04x at 16k (Llama 3.1-8B, new tokens not stated)", "ours": "2.00x printed, 1.25x decoding"}}
+::orx:: {"row": "by_new_tokens", "m": {"config": "Mistral-7B 16k, 128 new", "new_tokens": 128, "printed_speedup": 1.7854723372224313, "decode_speedup": 1.2509293063581408, "predicted_speedup": 1.7888001824255095}}
+::orx:: {"row": "claims", "m": {"claim": "Mistral-7B at 16k context, 128 new tokens", "paper": "2.04x at 16k (Llama 3.1-8B, new tokens not stated)", "ours": "1.79x printed, 1.25x decoding"}}
+::orx:: {"row": "by_new_tokens", "m": {"config": "Mistral-7B 16k, 256 new", "new_tokens": 256, "printed_speedup": 1.5898255426821146, "decode_speedup": 1.2525429091063964, "predicted_speedup": 1.583888878457672}}
+::orx:: {"row": "claims", "m": {"claim": "Mistral-7B at 16k context, 256 new tokens", "paper": "2.04x at 16k (Llama 3.1-8B, new tokens not stated)", "ours": "1.59x printed, 1.25x decoding"}}
+::orx:: {"row": "by_new_tokens", "m": {"config": "Mistral-7B 16k, 1024 new", "new_tokens": 1024, "printed_speedup": 1.3541857483055504, "decode_speedup": 1.252556501030945, "predicted_speedup": 1.348346954704123}}
+::orx:: {"row": "claims", "m": {"claim": "Mistral-7B at 16k context, 1024 new tokens", "paper": "2.04x at 16k (Llama 3.1-8B, new tokens not stated)", "ours": "1.35x printed, 1.25x decoding"}}
+# End-to-end: printed speedup by number of generated tokens
+
+gpt-fast with SDPA and with FlexAttention at a fixed context; the prompt fills the context up to the generated tokens. Medians of the measured samples of one process per row.
+`printed` is gpt-fast's own tokens/s (new tokens divided by the time of prefill plus decoding); `predicted` is what the earlier run's prefill time and decoding speed (16k context, 256 new tokens) give for that number of new tokens.
+
+## Mistral-7B (GQA 32/8)
+
+| context | new tokens | SDPA printed tok/s | Flex printed tok/s | printed speedup | predicted | SDPA prefill s | Flex prefill s | SDPA decode tok/s | Flex decode tok/s | decode speedup |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16384 | 64 | 33.6 | 67.2 | **2.00x** | 2.02x | 1.40 | 0.55 | 126.5 | 157.9 | 1.25x |
+| 16384 | 128 | 53.1 | 94.9 | **1.79x** | 1.79x | 1.41 | 0.55 | 126.8 | 158.6 | 1.25x |
+| 16384 | 256 | 75.1 | 119.4 | **1.59x** | 1.58x | 1.40 | 0.54 | 126.8 | 158.9 | 1.25x |
+| 16384 | 1024 | 109.2 | 147.8 | **1.35x** | 1.35x | 1.34 | 0.51 | 127.2 | 159.4 | 1.25x |
+
+::orx:: {"m": {"printed_speedup_min": 1.3541857483055504, "printed_speedup_max": 1.9961355529131988, "printed_speedup_fewest_tokens": 1.9961355529131988}}
+=====BEGIN e2e.csv=====
+model,heads,impl,context,prompt_len,new_tokens,sample,total_s,decode_s,prefill_s,decode_tok_s,total_tok_s,authors_tok_s,compile_prefill,compile_s,peak_mem_gb,first_tokens,error
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,-1,20.10352148000129,8.443351169999005,11.660170310002286,7.461492330658021,3.1835218552961644,,1,20.1,22.42,261 422 28757 28728 378 28705 28774 28737 28745 28746 28715 889 28713 28737 291 28748,
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,0,2.0659508139997342,0.4988304100006644,1.5671204039990698,126.2954277384895,30.978472268705346,30.98,1,20.1,22.42,492 28747 28714 13 284 28725 302 28734 455 261 13 330 28732 28706 13 1170,
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,1,1.9023842239985242,0.4979557409988047,1.4044284829997196,126.51726812835606,33.64199470992335,33.64,1,20.1,22.42,28715 304 272 28732 315 28725 28748 597 28723 28758 378 28723 28732 28783 28740 317,
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,2,1.9014013699998031,0.49742022399914276,1.4039811460006604,126.65347519144814,33.65938460431772,33.66,1,20.1,22.42,28707 28745 28717 28748 277 13 317 450 28748 287 28722 28750 492 732 28723 317,
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,3,1.901951266998367,0.49740436200045224,1.4045469049979147,126.65751411312054,33.64965291724005,33.65,1,20.1,22.42,28782 28705 28715 312 28722 28787 298 302 28706 28712 28717 2 28750 28732 28722 28706,
+Mistral-7B,GQA 32/8,sdpa,16384,16320,64,4,1.9049211680012377,0.4994453449999128,1.405475823001325,126.13992828386658,33.59719083134175,33.59,1,20.1,22.42,28707 492 28717 28740 13 298 28723 28725 28739 28706 464 261 272 287 28711 28783,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,-1,49.19182376000026,9.895881098000245,39.295942662000016,6.366285061037264,1.3010292180311644,,1,49.19,19.77,261 422 28757 28728 378 28705 28774 28737 28745 28746 28715 889 28713 28737 291 28748,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,0,0.9506485539986897,0.39905406899924856,0.5515944849994412,157.87334322386934,67.3224607882675,67.31,1,49.19,19.77,492 28747 28714 13 284 28725 302 28734 455 261 13 330 28732 28706 13 1170,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,1,0.9517744349996065,0.39885836699977517,0.5529160679998313,157.95080462743687,67.2428231380542,67.23,1,49.19,19.77,28715 304 272 28732 315 28725 28748 597 28723 28758 378 28723 28732 28783 28740 317,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,2,0.9540828400004102,0.3986665689990332,0.555416271001377,158.02679456714813,67.0801290168603,67.07,1,49.19,19.77,28707 28745 28717 28748 277 13 317 450 28748 287 28722 28750 492 732 28723 317,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,3,0.9528963699995074,0.3995416950001527,0.5533546749993548,157.68066459240487,67.16365180406038,67.15,1,49.19,19.77,28782 28705 28715 312 28722 28787 298 302 28706 28712 28717 2 28750 28732 28722 28706,
+Mistral-7B,GQA 32/8,flex,16384,16320,64,4,0.9531574419997924,0.3989211209991481,0.5542363210006442,157.92595749808527,67.14525552643583,67.13,1,49.19,19.77,28707 492 28717 28740 13 298 28723 28725 28739 28706 464 261 272 287 28711 28783,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,-1,19.997840283000187,8.562541114999476,11.43529916800071,14.8320455685202,6.40069118407804,,1,20.0,22.4,261 422 28757 28728 378 28705 28740 28737 28745 28746 28715 889 28713 28737 291 289,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,0,2.5690838299997267,1.0017460500002926,1.5673377799994341,126.77863815880572,49.823208766221384,49.82,1,20.0,22.4,28715 304 272 28732 315 28725 28748 597 28723 28758 378 28723 28732 28783 28740 317,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,1,2.408481403999758,1.002202021998528,1.4062793820012303,126.72095766355034,53.1455214009254,53.14,1,20.0,22.4,28782 28710 28715 312 28722 28787 298 302 28706 28712 28717 2 385 28732 28722 28706,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,2,2.408677595998597,1.0032835260008142,1.405394069997783,126.58435697258417,53.14119258328276,53.14,1,20.0,22.4,362 282 28733 28715 28748 28783 28748 13 28793 544 28768 28748 28747 2 383 13,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,3,2.4067031429985946,1.0019366390006326,1.404766503997962,126.7545222487066,53.18478947948702,53.18,1,20.0,22.4,28750 28707 28728 284 28770 28742 28745 28748 28721 28771 28783 28733 485 298 28723 464,
+Mistral-7B,GQA 32/8,sdpa,16384,16256,128,4,2.4069539770007395,1.0018101969999407,1.4051437800007989,126.77052038431938,53.179246974841796,53.17,1,20.0,22.4,13 28726 285 449 28748 28708 442 13 315 317 291 317 28706 264 28734 28715,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,-1,43.525870123999994,9.244220672000665,34.28164945199933,13.738313320955614,2.940779808314993,,1,43.53,19.76,261 422 28757 28728 378 28705 28740 28737 28745 28746 28715 889 28713 28737 291 289,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,0,1.347482207000212,0.8001573879992065,0.5473248190010054,158.71877446206364,94.99197787921504,94.98,1,43.53,19.76,28715 304 272 28732 315 28725 28748 597 28723 28758 378 28723 28732 28783 28740 317,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,1,1.3488532069986832,0.8010001469992858,0.5478530599993974,158.55178113982697,94.8954262301168,94.88,1,43.53,19.76,28782 28710 28715 312 28722 28787 298 302 28706 28712 28717 2 385 28732 28722 28706,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,2,1.3489891509998415,0.8009538459991745,0.548035305000667,158.56094659433208,94.88586317030732,94.87,1,43.53,19.76,362 282 28733 28715 28748 28783 28748 28723 28793 544 28768 28748 28747 2 383 13,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,3,1.3444652070011216,0.8003652389998024,0.5440999680013192,158.67755596021252,95.20514129592735,95.19,1,43.53,19.76,28750 28707 28728 284 28770 28742 28745 28748 28721 28771 28783 28733 485 298 28723 464,
+Mistral-7B,GQA 32/8,flex,16384,16256,128,4,1.3500495810003486,0.8011822450007458,0.5488673359996028,158.51574444199247,94.81133271057764,94.8,1,43.53,19.76,13 28726 285 449 28748 28708 442 13 422 317 291 317 28706 264 28734 28715,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,-1,20.0388627680004,8.408574072000192,11.630288696000207,30.326188223652263,12.77517606482143,,1,20.04,22.36,261 422 28757 28728 378 28705 28774 28737 28745 28746 28715 889 28713 28737 291 289,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,0,3.6176404750003712,2.00878474899946,1.608855726000911,126.94242134554783,70.76435642764466,70.76,1,20.04,22.36,28782 28710 28715 312 28722 28787 298 302 28706 28712 28717 2 385 28732 28722 28706,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,1,3.4064640430005966,2.0104534380006953,1.3960106049999013,126.83705833724053,75.15124092562017,75.15,1,20.04,22.36,28750 28707 28728 284 28770 28742 28745 28748 337 28771 28783 28733 485 298 323 464,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,2,3.4088421529995685,2.009013053999297,1.3998290990002715,126.92799556099312,75.09881317758757,75.09,1,20.04,22.36,28745 28740 369 13 523 28723 28766 28920 28927 28749 28717 28783 354 28728 28709 28707,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,3,3.4092348360009055,2.0110061519990268,1.3982286840018787,126.80219786822582,75.09016313475567,75.09,1,20.04,22.36,28750 28712 28727 362 262 317 302 28721 28748 28715 28709 28757 28705 28715 28767 28715,
+Mistral-7B,GQA 32/8,sdpa,16384,16128,256,4,3.4148875330010924,2.0102930150005704,1.404594518000522,126.84718003655186,74.96586564741725,74.96,1,20.04,22.36,28750 28725 544 511 303 28719 1009 325 422 363 28728 28771 303 28745 28727 28748,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,-1,43.71280527899944,10.648065063000104,33.064740215999336,23.948012948011936,5.856407484398807,,1,43.71,19.73,261 422 28757 28728 378 28705 28774 28737 28745 28746 28715 889 28713 28737 291 289,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,0,2.1441754169991327,1.6055624910004553,0.5386129259986774,158.8228433519924,119.39321660458322,119.38,1,43.71,19.73,28782 28710 28715 312 28722 28787 298 302 28706 28712 28717 2 385 28732 28722 28706,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,1,2.139915343001121,1.6044363569999405,0.5354789860011806,158.9343191379759,119.63090074440663,119.62,1,43.71,19.73,28750 28707 28728 284 28770 28742 28745 28748 337 28771 28783 28733 485 298 323 464,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,2,2.145216541000991,1.6040553120001277,0.5411612290008634,158.97207415000892,119.33527227071745,119.32,1,43.71,19.73,28745 28740 369 13 523 28723 28766 28920 28927 28749 28717 28783 354 28728 28709 28707,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,3,2.1468067250007152,1.6056526659995143,0.541154059001201,158.81392370825307,119.24687817433342,119.24,1,43.71,19.73,28750 28712 28727 362 262 317 302 28721 28748 28715 28709 28757 28705 28715 28767 28715,
+Mistral-7B,GQA 32/8,flex,16384,16128,256,4,2.1432253300008597,1.604969379000977,0.5382559509998828,158.8815358949255,119.44614335063748,119.43,1,43.71,19.73,28750 28725 544 511 303 28719 1009 325 422 363 28728 28771 303 28745 28727 28748,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,-1,26.170706427999903,15.008788307999566,11.161918120000337,68.16006588984595,39.12771719850969,,1,26.17,22.17,261 422 389 28728 378 28705 28740 28737 28745 28723 367 889 317 28737 291 289,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,0,9.517402487001164,8.033725317000062,1.4836771700011013,127.33818491842669,107.59238157665138,107.59,1,26.17,22.17,28750 28747 28727 28706 28748 317 302 28721 317 446 28709 28757 28705 28715 28767 13,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,1,9.378383527999176,8.040159876998587,1.3382236510005896,127.23627585150567,109.1872599305463,109.18,1,26.17,22.17,28770 13 28750 331 290 272 28722 28748 264 333 278 13 317 28740 28725 268,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,2,9.37671955100086,8.039598220999324,1.337121330001537,127.24516473073712,109.20663611941976,109.2,1,26.17,22.17,28740 28718 28728 28714 262 298 28725 13 28739 261 28725 28782 28705 28806 28733 264,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,3,9.381232338999325,8.044356682001307,1.3368756569980178,127.16989567219115,109.15410289361064,109.15,1,26.17,22.17,28715 369 948 317 28740 28729 13 281 13 427 13 28740 28734 732 263 13,
+Mistral-7B,GQA 32/8,sdpa,16384,15360,1024,4,9.37769293800011,8.044662383999821,1.3330305540002882,127.1650631398359,109.19530067470717,109.19,1,26.17,22.17,28748 28740 1237 272 28711 333 13 584 13 24994 264 408 363 28725 28711 13,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,-1,48.38509505500042,14.86478502799946,33.52031002700096,68.82036962344674,21.163542178350507,,1,48.39,19.62,261 422 389 28728 378 28705 28740 28737 28745 28723 367 889 317 28737 291 289,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,0,6.924825853999209,6.418086093999591,0.5067397599996184,159.39331212094913,147.87375474700522,147.87,1,48.39,19.62,28750 28747 28727 28706 28748 317 302 28721 317 446 28709 28757 28705 28715 28767 13,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,1,6.922528540000712,6.417906169999696,0.504622370001016,159.3977806627934,147.92282820980535,147.92,1,48.39,19.62,28770 13 28750 331 290 272 28722 28748 264 333 278 13 317 28740 28725 268,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,2,6.92551847499999,6.4189997579997,0.50651871700029,159.37062448477005,147.85896589496883,147.85,1,48.39,19.62,28740 28718 28728 28714 262 298 28725 13 28739 261 28725 28782 28705 28806 28733 264,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,3,6.925592843999766,6.419021511999745,0.5065713320000214,159.37008437930916,147.85737814303926,147.85,1,48.39,19.62,28715 369 948 317 28740 28729 13 281 13 427 13 28740 28734 732 263 13,
+Mistral-7B,GQA 32/8,flex,16384,15360,1024,4,6.928044018000946,6.419311323999864,0.5087326940010826,159.36288931420296,147.80506551912327,147.8,1,48.39,19.62,28748 28740 1237 272 28711 333 13 584 13 24994 264 408 363 28725 28711 13,
+=====END e2e.csv=====
+=====BEGIN e2e_medians.csv=====
+model,heads,impl,context,new_tokens,prompt_len,samples,decode_tok_s,decode_tok_s_min,decode_tok_s_max,total_tok_s,authors_tok_s,prefill_s,compile_s,peak_mem_gb,compile_prefill
+Mistral-7B,GQA 32/8,flex,16384,64,16320,5,157.92595749808527,157.68066459240487,158.02679456714813,67.16365180406038,67.15,0.5533546749993548,49.19,19.77,1
+Mistral-7B,GQA 32/8,flex,16384,128,16256,5,158.56094659433208,158.51574444199247,158.71877446206364,94.8954262301168,94.88,0.5478530599993974,43.53,19.76,1
+Mistral-7B,GQA 32/8,flex,16384,256,16128,5,158.8815358949255,158.81392370825307,158.97207415000892,119.39321660458322,119.38,0.5386129259986774,43.71,19.73,1
+Mistral-7B,GQA 32/8,flex,16384,1024,15360,5,159.37062448477005,159.36288931420296,159.3977806627934,147.85896589496883,147.85,0.5065713320000214,48.39,19.62,1
+Mistral-7B,GQA 32/8,sdpa,16384,64,16320,5,126.51726812835606,126.13992828386658,126.65751411312054,33.64199470992335,33.64,1.4045469049979147,20.1,22.42,1
+Mistral-7B,GQA 32/8,sdpa,16384,128,16256,5,126.7545222487066,126.58435697258417,126.77863815880572,53.1455214009254,53.14,1.405394069997783,20.0,22.4,1
+Mistral-7B,GQA 32/8,sdpa,16384,256,16128,5,126.84718003655186,126.80219786822582,126.94242134554783,75.09016313475567,75.09,1.3998290990002715,20.04,22.36,1
+Mistral-7B,GQA 32/8,sdpa,16384,1024,15360,5,127.23627585150567,127.1650631398359,127.33818491842669,109.1872599305463,109.18,1.337121330001537,26.17,22.17,1
+=====END e2e_medians.csv=====
+=====BEGIN e2e_failures.csv=====
+model,heads,impl,context,prompt_len,new_tokens,sample,total_s,decode_s,prefill_s,decode_tok_s,total_tok_s,authors_tok_s,compile_prefill,compile_s,peak_mem_gb,first_tokens,error
+=====END e2e_failures.csv=====
+=====BEGIN env_e2e.json=====
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.4.0",
+  "sentencepiece": "0.2.3",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "2.7.0",
+  "driver": "580.159.04, 700.00 W",
+  "gpt_fast_commits": {
+    "sdpa": "32971d3129541c5bfb4f715abc33d1c5f408d204",
+    "flex": "7dd5661e2adf2edd6a1042a2732dcd3a94064ad8"
+  },
+  "models": {
+    "Mistral-7B": "mistralai/Mistral-7B-v0.1@27d67f1b5f57dc0953326b2601d68371d40ea8da"
+  }
+}
+=====END env_e2e.json=====
+=====BEGIN summary_e2e.md=====
+# End-to-end: printed speedup by number of generated tokens
+
+gpt-fast with SDPA and with FlexAttention at a fixed context; the prompt fills the context up to the generated tokens. Medians of the measured samples of one process per row.
+`printed` is gpt-fast's own tokens/s (new tokens divided by the time of prefill plus decoding); `predicted` is what the earlier run's prefill time and decoding speed (16k context, 256 new tokens) give for that number of new tokens.
+
+## Mistral-7B (GQA 32/8)
+
+| context | new tokens | SDPA printed tok/s | Flex printed tok/s | printed speedup | predicted | SDPA prefill s | Flex prefill s | SDPA decode tok/s | Flex decode tok/s | decode speedup |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16384 | 64 | 33.6 | 67.2 | **2.00x** | 2.02x | 1.40 | 0.55 | 126.5 | 157.9 | 1.25x |
+| 16384 | 128 | 53.1 | 94.9 | **1.79x** | 1.79x | 1.41 | 0.55 | 126.8 | 158.6 | 1.25x |
+| 16384 | 256 | 75.1 | 119.4 | **1.59x** | 1.58x | 1.40 | 0.54 | 126.8 | 158.9 | 1.25x |
+| 16384 | 1024 | 109.2 | 147.8 | **1.35x** | 1.35x | 1.34 | 0.51 | 127.2 | 159.4 | 1.25x |
+=====END summary_e2e.md=====

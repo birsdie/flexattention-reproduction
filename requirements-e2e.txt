@@ -1,0 +1,7 @@
+# Added on top of requirements.txt for the end-to-end comparison (e2e/).
+# The first four are gpt-fast's own requirements besides torch.
+sentencepiece
+tiktoken
+blobfile
+safetensors
+huggingface_hub

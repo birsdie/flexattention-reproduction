@@ -1,0 +1,1595 @@
+::orx:: {"phase":"setup"}
+Wed Dec 16 17:32:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.04             Driver Version: 580.159.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:8D:00.0 Off |                    0 |
+| N/A   32C    P0             74W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Requirement already satisfied: pip in /home/omerkus/.cache/flexattn-repro/venv-fa3-a1722d423af4/lib/python3.12/site-packages (24.0)
+Collecting pip
+  Using cached pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Using cached pip-26.3.1-py3-none-any.whl (2.0 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3.1
+Looking in indexes: https://download.pytorch.org/whl/cu128, https://pypi.org/simple
+Collecting torch==2.9.1 (from -r requirements-fa3.txt (line 4))
+  Using cached torch-2.9.1%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Collecting attn-gym==0.0.4 (from -r requirements-fa3.txt (line 5))
+  Using cached attn_gym-0.0.4-py3-none-any.whl.metadata (4.8 kB)
+Collecting numpy<3 (from -r requirements-fa3.txt (line 6))
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting tabulate (from -r requirements-fa3.txt (line 7))
+  Using cached tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting tqdm (from -r requirements-fa3.txt (line 8))
+  Using cached tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Collecting einops (from -r requirements-fa3.txt (line 9))
+  Using cached einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting matplotlib (from -r requirements-fa3.txt (line 10))
+  Using cached matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting filelock (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-curand-cu12==10.3.9.90 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver-cu12==11.7.3.90 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse-cu12==12.5.8.93 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+Collecting nvidia-nccl-cu12==2.27.5 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvshmem-cu12==3.3.20 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvtx-cu12==12.8.90 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink-cu12==12.8.93 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufile-cu12==1.13.1.3 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.5.1 (from torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting python-dateutil>=2.7 (from matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib->-r requirements-fa3.txt (line 10))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.9.1->-r requirements-fa3.txt (line 4))
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Using cached torch-2.9.1%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl (900.9 MB)
+Using cached attn_gym-0.0.4-py3-none-any.whl (32 kB)
+Using cached nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+Using cached nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+Using cached nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+Using cached nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+Using cached nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+Using cached nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+Using cached nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+Using cached nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+Using cached nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+Using cached nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+Using cached nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+Using cached nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.3 MB)
+Using cached nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+Using cached nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (124.7 MB)
+Using cached nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Using cached triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (170.5 MB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached tabulate-0.10.0-py3-none-any.whl (39 kB)
+Using cached tqdm-4.70.2-py3-none-any.whl (80 kB)
+Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Using cached matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+Using cached contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached filelock-4.6.1-py3-none-any.whl (250 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, tzdata, typing-extensions, triton, tqdm, tabulate, sympy, setuptools, pyparsing, pillow, packaging, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, kiwisolver, fsspec, fonttools, filelock, einops, cycler, python-dateutil, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, contourpy, nvidia-cusolver-cu12, matplotlib, torch, attn-gym
+
+Successfully installed MarkupSafe-3.0.4 attn-gym-0.0.4 contourpy-1.4.0 cycler-0.12.1 einops-0.8.2 filelock-4.6.1 fonttools-4.69.1 fsspec-2026.9.0 jinja2-3.1.6 kiwisolver-1.5.1 matplotlib-3.11.2 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.5 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvshmem-cu12-3.3.20 nvidia-nvtx-cu12-12.8.90 packaging-26.4 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 setuptools-84.2.1 sympy-1.14.0 tabulate-0.10.0 torch-2.9.1+cu128 tqdm-4.70.2 triton-3.5.1 typing-extensions-4.16.0 tzdata-2026.6
+Collecting flash-attn-3==3.0.1
+  Using cached flash_attn_3-3.0.1-cp310-abi3-manylinux_2_28_x86_64.whl (442.9 MB)
+Installing collected packages: flash-attn-3
+Successfully installed flash-attn-3-3.0.1
+FlashAttention-3 3.0.1 loads with PyTorch 2.9.1+cu128
+anyio==4.16.0
+attn_gym==0.0.4
+blobfile==4.0.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+contourpy==1.4.0
+cycler==0.12.1
+einops==0.8.2
+filelock==4.5.1
+flash_attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post2/flash_attn-2.8.3.post2%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl#sha256=61ab39b7038d6a05cb97664f3481a92ced300d11aa14529ae3b675300a99f5e6
+fonttools==4.69.1
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface_hub==2.7.0
+idna==3.22
+Jinja2==3.1.6
+kiwisolver==1.5.1
+lxml==6.2.1
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+networkx==3.7
+numpy==2.5.5
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+packaging==26.4
+pillow==13.0.0
+pycryptodomex==3.24.2
+pyparsing==3.3.3
+python-dateutil==4.0.0
+PyYAML==6.0.4
+regex==2026.12.10
+requests==2.34.2
+safetensors==0.8.0
+sentencepiece==0.2.3
+setuptools==84.2.1
+sympy==1.14.0
+tabulate==0.10.0
+tiktoken==0.14.0
+torch==2.8.0
+tqdm==4.70.1
+triton==3.4.0
+truststore==0.10.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+attn_gym==0.0.4
+contourpy==1.4.0
+cycler==0.12.1
+einops==0.8.2
+filelock==4.6.1
+flash_attn_3 @ https://download.pytorch.org/whl/cu128/flash_attn_3-3.0.1-cp310-abi3-manylinux_2_28_x86_64.whl#sha256=ad5a4df356a786e817dd2ba2e63bb6406dc13d1695fae0b6ba090b8968832ad9
+fonttools==4.69.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+kiwisolver==1.5.1
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+networkx==3.7
+numpy==2.5.5
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.5
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvshmem-cu12==3.3.20
+nvidia-nvtx-cu12==12.8.90
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+setuptools==84.2.1
+sympy==1.14.0
+tabulate==0.10.0
+torch==2.9.1+cu128
+tqdm==4.70.2
+triton==3.5.1
+typing_extensions==4.16.0
+tzdata==2026.6
+results are kept in /home/omerkus/.cache/flexattn-repro/results-61caa856e874
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3.post2",
+  "flash_attn_3": "missing (ModuleNotFoundError)",
+  "numpy": "2.5.5",
+  "attn_gym": "0.0.4",
+  "driver": "580.159.04, 700.00 W"
+}
+ 
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.5.1",
+  "flash_attn": "missing (ModuleNotFoundError)",
+  "flash_attn_3": "3.0.1",
+  "numpy": "2.5.5",
+  "attn_gym": "0.0.4",
+  "driver": "580.159.04, 700.00 W"
+}
+ 
+::orx:: {"phase": "fig7_top", "step": 0, "of": 24, "unit": "configs"}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k MHA", "repeat": 0, "flex_fwd_tflops": 286.73301436567056, "fwd_speedup_vs_cudnn": 0.7771300678604719, "fwd_speedup_vs_fav2": 1.0203143804470414}}
+::orx:: {"step": 1}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k MHA", "repeat": 0, "flex_fwd_tflops": 380.0343138881619, "fwd_speedup_vs_cudnn": 0.7505906126934214, "fwd_speedup_vs_fav2": 1.202754175955841}}
+::orx:: {"step": 2}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k MHA", "repeat": 0, "flex_fwd_tflops": 407.7785241197029, "fwd_speedup_vs_cudnn": 0.7222037177118663, "fwd_speedup_vs_fav2": 1.240831888109794}}
+::orx:: {"step": 3}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k MHA", "repeat": 0, "flex_fwd_tflops": 421.48825961623675, "fwd_speedup_vs_cudnn": 0.7736777761878113, "fwd_speedup_vs_fav2": 1.2851190632967464}}
+::orx:: {"step": 4}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k GQA", "repeat": 0, "flex_fwd_tflops": 301.07267492607724, "fwd_speedup_vs_cudnn": 0.7858385126500317, "fwd_speedup_vs_fav2": 1.0357978892410673}}
+::orx:: {"step": 5}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k GQA", "repeat": 0, "flex_fwd_tflops": 396.26820745803394, "fwd_speedup_vs_cudnn": 0.7861074512667471, "fwd_speedup_vs_fav2": 1.220736485253032}}
+::orx:: {"step": 6}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k GQA", "repeat": 0, "flex_fwd_tflops": 419.8208033934341, "fwd_speedup_vs_cudnn": 0.756400193919604, "fwd_speedup_vs_fav2": 1.256963283174696}}
+::orx:: {"step": 7}
+
+=== fig7_top repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k GQA", "repeat": 0, "flex_fwd_tflops": 426.437480575742, "fwd_speedup_vs_cudnn": 0.7607697663316949, "fwd_speedup_vs_fav2": 1.286970147038206}}
+::orx:: {"step": 8}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k MHA", "repeat": 1, "flex_fwd_tflops": 290.3402640963126, "fwd_speedup_vs_cudnn": 0.780050062197377, "fwd_speedup_vs_fav2": 1.0340448041007513}}
+::orx:: {"step": 9}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k MHA", "repeat": 1, "flex_fwd_tflops": 377.68698856976516, "fwd_speedup_vs_cudnn": 0.7474563615035942, "fwd_speedup_vs_fav2": 1.1954098591631426}}
+::orx:: {"step": 10}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k MHA", "repeat": 1, "flex_fwd_tflops": 408.5710033061475, "fwd_speedup_vs_cudnn": 0.717536987733079, "fwd_speedup_vs_fav2": 1.2448004079407844}}
+::orx:: {"step": 11}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k MHA", "repeat": 1, "flex_fwd_tflops": 422.0573720401099, "fwd_speedup_vs_cudnn": 0.7448084039656129, "fwd_speedup_vs_fav2": 1.2884554050721468}}
+::orx:: {"step": 12}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k GQA", "repeat": 1, "flex_fwd_tflops": 300.7170818460265, "fwd_speedup_vs_cudnn": 0.7851650939733841, "fwd_speedup_vs_fav2": 1.0268012931225365}}
+::orx:: {"step": 13}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k GQA", "repeat": 1, "flex_fwd_tflops": 397.94404782388693, "fwd_speedup_vs_cudnn": 0.7958339781752292, "fwd_speedup_vs_fav2": 1.225890662268679}}
+::orx:: {"step": 14}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k GQA", "repeat": 1, "flex_fwd_tflops": 418.63261658302036, "fwd_speedup_vs_cudnn": 0.7576773628931899, "fwd_speedup_vs_fav2": 1.2541255290526263}}
+::orx:: {"step": 15}
+
+=== fig7_top repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k GQA", "repeat": 1, "flex_fwd_tflops": 426.4921188806844, "fwd_speedup_vs_cudnn": 0.7600276824683684, "fwd_speedup_vs_fav2": 1.2760602240680865}}
+::orx:: {"step": 16}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k MHA", "repeat": 2, "flex_fwd_tflops": 288.0219246871554, "fwd_speedup_vs_cudnn": 0.7687347751875452, "fwd_speedup_vs_fav2": 1.024782532582517}}
+::orx:: {"step": 17}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k MHA", "repeat": 2, "flex_fwd_tflops": 382.3045449775545, "fwd_speedup_vs_cudnn": 0.7564234215335236, "fwd_speedup_vs_fav2": 1.213022403268403}}
+::orx:: {"step": 18}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k MHA", "repeat": 2, "flex_fwd_tflops": 407.9811527863837, "fwd_speedup_vs_cudnn": 0.7180266952728094, "fwd_speedup_vs_fav2": 1.248603081408353}}
+::orx:: {"step": 19}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k MHA", "repeat": 2, "flex_fwd_tflops": 423.33125401591917, "fwd_speedup_vs_cudnn": 0.7525043064534941, "fwd_speedup_vs_fav2": 1.2898598417450498}}
+::orx:: {"step": 20}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 1k GQA", "repeat": 2, "flex_fwd_tflops": 298.7568442814606, "fwd_speedup_vs_cudnn": 0.7754685982090402, "fwd_speedup_vs_fav2": 1.0275622813967342}}
+::orx:: {"step": 21}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 4k GQA", "repeat": 2, "flex_fwd_tflops": 401.10193191222027, "fwd_speedup_vs_cudnn": 0.7853263964572156, "fwd_speedup_vs_fav2": 1.235433434668363}}
+::orx:: {"step": 22}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 16k GQA", "repeat": 2, "flex_fwd_tflops": 420.23345866182075, "fwd_speedup_vs_cudnn": 0.7594579160964073, "fwd_speedup_vs_fav2": 1.2557686467505424}}
+::orx:: {"step": 23}
+
+=== fig7_top repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_top", "m": {"config": "causal 64k GQA", "repeat": 2, "flex_fwd_tflops": 426.48672863274646, "fwd_speedup_vs_cudnn": 0.7644866792283003, "fwd_speedup_vs_fav2": 1.2917842373661526}}
+::orx:: {"step": 24}
+::orx:: {"phase": "fig7_top_fa3", "step": 0, "of": 24, "unit": "configs"}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k MHA", "repeat": 0, "flex_fwd_tflops": 288.2094522944206, "fwd_speedup_vs_cudnn": 0.7763376158958065, "fwd_speedup_vs_fav3": 0.8314393795327976}}
+::orx:: {"step": 1}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k MHA", "repeat": 0, "flex_fwd_tflops": 375.17916895202563, "fwd_speedup_vs_cudnn": 0.7350759821127204, "fwd_speedup_vs_fav3": 0.7117521944230313}}
+::orx:: {"step": 2}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k MHA", "repeat": 0, "flex_fwd_tflops": 406.2973221248288, "fwd_speedup_vs_cudnn": 0.7201683383838318, "fwd_speedup_vs_fav3": 0.6894154649776446}}
+::orx:: {"step": 3}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k MHA", "repeat": 0, "flex_fwd_tflops": 424.22997582549027, "fwd_speedup_vs_cudnn": 0.7351528603275544, "fwd_speedup_vs_fav3": 0.7136713088684051}}
+::orx:: {"step": 4}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k GQA", "repeat": 0, "flex_fwd_tflops": 299.40202770867785, "fwd_speedup_vs_cudnn": 0.774814558622609, "fwd_speedup_vs_fav3": 0.7573992168916853}}
+::orx:: {"step": 5}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k GQA", "repeat": 0, "flex_fwd_tflops": 393.99691338260686, "fwd_speedup_vs_cudnn": 0.7809479490188129, "fwd_speedup_vs_fav3": 0.7565371783445533}}
+::orx:: {"step": 6}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k GQA", "repeat": 0, "flex_fwd_tflops": 418.0127071471693, "fwd_speedup_vs_cudnn": 0.753587201811688, "fwd_speedup_vs_fav3": 0.729767655253095}}
+::orx:: {"step": 7}
+
+=== fig7_top_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k GQA", "repeat": 0, "flex_fwd_tflops": 427.6833767062311, "fwd_speedup_vs_cudnn": 0.7596315017866243, "fwd_speedup_vs_fav3": 0.7364834042359348}}
+::orx:: {"step": 8}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k MHA", "repeat": 1, "flex_fwd_tflops": 288.158275526038, "fwd_speedup_vs_cudnn": 0.7743061457036156, "fwd_speedup_vs_fav3": 0.8294573143565966}}
+::orx:: {"step": 9}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k MHA", "repeat": 1, "flex_fwd_tflops": 374.6674554138539, "fwd_speedup_vs_cudnn": 0.7338215337665018, "fwd_speedup_vs_fav3": 0.710529635975911}}
+::orx:: {"step": 10}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k MHA", "repeat": 1, "flex_fwd_tflops": 404.7259264486308, "fwd_speedup_vs_cudnn": 0.7172612263752011, "fwd_speedup_vs_fav3": 0.6926172735478116}}
+::orx:: {"step": 11}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k MHA", "repeat": 1, "flex_fwd_tflops": 424.9190098047129, "fwd_speedup_vs_cudnn": 0.7448355712760193, "fwd_speedup_vs_fav3": 0.7201364747048771}}
+::orx:: {"step": 12}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k GQA", "repeat": 1, "flex_fwd_tflops": 299.51714389053774, "fwd_speedup_vs_cudnn": 0.7761734700774955, "fwd_speedup_vs_fav3": 0.7593280482794665}}
+::orx:: {"step": 13}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k GQA", "repeat": 1, "flex_fwd_tflops": 393.98713249277455, "fwd_speedup_vs_cudnn": 0.7656701130925274, "fwd_speedup_vs_fav3": 0.7836343818381194}}
+::orx:: {"step": 14}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k GQA", "repeat": 1, "flex_fwd_tflops": 417.916968751508, "fwd_speedup_vs_cudnn": 0.7565048909585165, "fwd_speedup_vs_fav3": 0.7374576955018314}}
+::orx:: {"step": 15}
+
+=== fig7_top_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k GQA", "repeat": 1, "flex_fwd_tflops": 427.2341856390317, "fwd_speedup_vs_cudnn": 0.7607513546734871, "fwd_speedup_vs_fav3": 0.7364352144371776}}
+::orx:: {"step": 16}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(64, 16, 1024, 16, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k MHA", "repeat": 2, "flex_fwd_tflops": 288.1071486793064, "fwd_speedup_vs_cudnn": 0.776476186529886, "fwd_speedup_vs_fav3": 0.839545603619584}}
+::orx:: {"step": 17}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(16, 16, 4096, 16, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k MHA", "repeat": 2, "flex_fwd_tflops": 374.5652684562072, "fwd_speedup_vs_cudnn": 0.7367890872573959, "fwd_speedup_vs_fav3": 0.7107973945084616}}
+::orx:: {"step": 18}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k MHA", "repeat": 2, "flex_fwd_tflops": 406.2453106144225, "fwd_speedup_vs_cudnn": 0.7145060455552587, "fwd_speedup_vs_fav3": 0.6901362709811699}}
+::orx:: {"step": 19}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(1, 16, 65536, 16, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k MHA", "repeat": 2, "flex_fwd_tflops": 425.0296569697357, "fwd_speedup_vs_cudnn": 0.7477643648083484, "fwd_speedup_vs_fav3": 0.719515471970066}}
+::orx:: {"step": 20}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(512, 16, 1024, 2, 1024, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 1k GQA", "repeat": 2, "flex_fwd_tflops": 299.7475732874269, "fwd_speedup_vs_cudnn": 0.776055045492882, "fwd_speedup_vs_fav3": 0.756465176241062}}
+::orx:: {"step": 21}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(128, 16, 4096, 2, 4096, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 4k GQA", "repeat": 2, "flex_fwd_tflops": 393.69176480335733, "fwd_speedup_vs_cudnn": 0.7886611457316085, "fwd_speedup_vs_fav3": 0.7590325492363599}}
+::orx:: {"step": 22}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 16k GQA", "repeat": 2, "flex_fwd_tflops": 419.05992117188947, "fwd_speedup_vs_cudnn": 0.76414550033241, "fwd_speedup_vs_fav3": 0.729276841901187}}
+::orx:: {"step": 23}
+
+=== fig7_top_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(8, 16, 65536, 2, 65536, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_top_fa3", "m": {"config": "causal 64k GQA", "repeat": 2, "flex_fwd_tflops": 427.3102007947636, "fwd_speedup_vs_cudnn": 0.7675538543134837, "fwd_speedup_vs_fav3": 0.7348312338501292}}
+::orx:: {"step": 24}
+::orx:: {"phase": "fig7_bottom", "step": 0, "of": 42, "unit": "configs"}
+
+=== fig7_bottom repeat 0: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k MHA", "repeat": 0, "flex_fwd_tflops": 417.024772364918, "fwd_speedup_vs_cudnn": 0.7079859670808368, "fwd_speedup_vs_fav2": 1.2046907039492463}}
+::orx:: {"step": 1}
+
+=== fig7_bottom repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k MHA", "repeat": 0, "flex_fwd_tflops": 406.5173907140631, "fwd_speedup_vs_cudnn": 0.7142740474925023, "fwd_speedup_vs_fav2": 1.228339612737847}}
+::orx:: {"step": 2}
+
+=== fig7_bottom repeat 0: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k MHA", "repeat": 0, "flex_fwd_tflops": 331.06644649231015, "fwd_speedup_vs_cudnn": 2.8712113892467452, "fwd_speedup_vs_fav2": 1.1550093710951561}}
+::orx:: {"step": 3}
+
+=== fig7_bottom repeat 0: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k MHA", "repeat": 0, "flex_fwd_tflops": 275.6643374517361, "fwd_speedup_vs_cudnn": 31.681952259559854, "fwd_speedup_vs_fav2": 1.4126080473480709}}
+::orx:: {"step": 4}
+
+=== fig7_bottom repeat 0: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k MHA", "repeat": 0, "flex_fwd_tflops": 404.3096981834573, "fwd_speedup_vs_cudnn": 3.6047557026857784}}
+::orx:: {"step": 5}
+
+=== fig7_bottom repeat 0: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k MHA", "repeat": 0, "flex_fwd_tflops": 313.1220560111142, "fwd_speedup_vs_fav2": 1.089974311962422}}
+::orx:: {"step": 6}
+
+=== fig7_bottom repeat 0: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+/home/omerkus/.cache/flexattn-repro/venv-9c5254b82d8a/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:858.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:860.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:862.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:554.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k MHA", "repeat": 0, "flex_fwd_tflops": 234.4660407185933, "fwd_speedup_vs_fav2": 0.7296117300750913}}
+::orx:: {"step": 7}
+
+=== fig7_bottom repeat 0: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k GQA", "repeat": 0, "flex_fwd_tflops": 424.1144302698997, "fwd_speedup_vs_cudnn": 0.7471334930977711, "fwd_speedup_vs_fav2": 1.2089016751540385}}
+::orx:: {"step": 8}
+
+=== fig7_bottom repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k GQA", "repeat": 0, "flex_fwd_tflops": 418.46476494109777, "fwd_speedup_vs_cudnn": 0.7595873838016052, "fwd_speedup_vs_fav2": 1.2535020774823922}}
+::orx:: {"step": 9}
+
+=== fig7_bottom repeat 0: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k GQA", "repeat": 0, "flex_fwd_tflops": 344.1735736100247, "fwd_speedup_vs_cudnn": 3.0271490802186856, "fwd_speedup_vs_fav2": 1.1777952655813206}}
+::orx:: {"step": 10}
+
+=== fig7_bottom repeat 0: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k GQA", "repeat": 0, "flex_fwd_tflops": 272.5172310408041, "fwd_speedup_vs_cudnn": 30.742595213116353, "fwd_speedup_vs_fav2": 1.4647560697599238}}
+::orx:: {"step": 11}
+
+=== fig7_bottom repeat 0: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k GQA", "repeat": 0, "flex_fwd_tflops": 413.3701651002563, "fwd_speedup_vs_cudnn": 3.6191737516076485}}
+::orx:: {"step": 12}
+
+=== fig7_bottom repeat 0: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k GQA", "repeat": 0, "flex_fwd_tflops": 329.02531320927886, "fwd_speedup_vs_fav2": 1.139026007401063}}
+::orx:: {"step": 13}
+
+=== fig7_bottom repeat 0: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k GQA", "repeat": 0, "flex_fwd_tflops": 241.29124568052055, "fwd_speedup_vs_fav2": 0.7312514594914734}}
+::orx:: {"step": 14}
+
+=== fig7_bottom repeat 1: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k MHA", "repeat": 1, "flex_fwd_tflops": 416.8189609958308, "fwd_speedup_vs_cudnn": 0.7223487593314704, "fwd_speedup_vs_fav2": 1.2042827009517114}}
+::orx:: {"step": 15}
+
+=== fig7_bottom repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k MHA", "repeat": 1, "flex_fwd_tflops": 409.6645227125162, "fwd_speedup_vs_cudnn": 0.7290890077119545, "fwd_speedup_vs_fav2": 1.2565310923999329}}
+::orx:: {"step": 16}
+
+=== fig7_bottom repeat 1: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k MHA", "repeat": 1, "flex_fwd_tflops": 328.84839281769376, "fwd_speedup_vs_cudnn": 2.857134111435199, "fwd_speedup_vs_fav2": 1.143935412387296}}
+::orx:: {"step": 17}
+
+=== fig7_bottom repeat 1: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k MHA", "repeat": 1, "flex_fwd_tflops": 274.6267381176293, "fwd_speedup_vs_cudnn": 31.800763613474125, "fwd_speedup_vs_fav2": 1.4007425417837023}}
+::orx:: {"step": 18}
+
+=== fig7_bottom repeat 1: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k MHA", "repeat": 1, "flex_fwd_tflops": 399.6574852004381, "fwd_speedup_vs_cudnn": 3.5706299873744696}}
+::orx:: {"step": 19}
+
+=== fig7_bottom repeat 1: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k MHA", "repeat": 1, "flex_fwd_tflops": 314.8750638665272, "fwd_speedup_vs_fav2": 1.09486299949428}}
+::orx:: {"step": 20}
+
+=== fig7_bottom repeat 1: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+/home/omerkus/.cache/flexattn-repro/venv-9c5254b82d8a/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:858.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:860.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:862.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:554.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k MHA", "repeat": 1, "flex_fwd_tflops": 232.69042561561866, "fwd_speedup_vs_fav2": 0.7285885638655255}}
+::orx:: {"step": 21}
+
+=== fig7_bottom repeat 1: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k GQA", "repeat": 1, "flex_fwd_tflops": 424.1019300875395, "fwd_speedup_vs_cudnn": 0.7522809880538814, "fwd_speedup_vs_fav2": 1.2155955169821362}}
+::orx:: {"step": 22}
+
+=== fig7_bottom repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k GQA", "repeat": 1, "flex_fwd_tflops": 418.6053053418028, "fwd_speedup_vs_cudnn": 0.765477901887092, "fwd_speedup_vs_fav2": 1.2525758298019285}}
+::orx:: {"step": 23}
+
+=== fig7_bottom repeat 1: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k GQA", "repeat": 1, "flex_fwd_tflops": 343.79341615955644, "fwd_speedup_vs_cudnn": 3.0229014805203613, "fwd_speedup_vs_fav2": 1.1735180814257573}}
+::orx:: {"step": 24}
+
+=== fig7_bottom repeat 1: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k GQA", "repeat": 1, "flex_fwd_tflops": 269.4990961189515, "fwd_speedup_vs_cudnn": 30.462680934724954, "fwd_speedup_vs_fav2": 1.4415385035880635}}
+::orx:: {"step": 25}
+
+=== fig7_bottom repeat 1: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k GQA", "repeat": 1, "flex_fwd_tflops": 414.1839560729184, "fwd_speedup_vs_cudnn": 3.6444112287210055}}
+::orx:: {"step": 26}
+
+=== fig7_bottom repeat 1: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k GQA", "repeat": 1, "flex_fwd_tflops": 328.8398738425658, "fwd_speedup_vs_fav2": 1.1390177863929682}}
+::orx:: {"step": 27}
+
+=== fig7_bottom repeat 1: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k GQA", "repeat": 1, "flex_fwd_tflops": 241.54043735046892, "fwd_speedup_vs_fav2": 0.7321775302263687}}
+::orx:: {"step": 28}
+
+=== fig7_bottom repeat 2: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k MHA", "repeat": 2, "flex_fwd_tflops": 417.0385801806182, "fwd_speedup_vs_cudnn": 0.7196944287118173, "fwd_speedup_vs_fav2": 1.2048540598433246}}
+::orx:: {"step": 29}
+
+=== fig7_bottom repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k MHA", "repeat": 2, "flex_fwd_tflops": 407.80472487145613, "fwd_speedup_vs_cudnn": 0.7174357177738265, "fwd_speedup_vs_fav2": 1.2508091841938034}}
+::orx:: {"step": 30}
+
+=== fig7_bottom repeat 2: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k MHA", "repeat": 2, "flex_fwd_tflops": 327.6350796694587, "fwd_speedup_vs_cudnn": 2.842278688375522, "fwd_speedup_vs_fav2": 1.140616040183346}}
+::orx:: {"step": 31}
+
+=== fig7_bottom repeat 2: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k MHA", "repeat": 2, "flex_fwd_tflops": 271.2145180146635, "fwd_speedup_vs_cudnn": 31.24508674939209, "fwd_speedup_vs_fav2": 1.3768714068225472}}
+::orx:: {"step": 32}
+
+=== fig7_bottom repeat 2: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k MHA", "repeat": 2, "flex_fwd_tflops": 401.97592270982784, "fwd_speedup_vs_cudnn": 3.567391048943613}}
+::orx:: {"step": 33}
+
+=== fig7_bottom repeat 2: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k MHA", "repeat": 2, "flex_fwd_tflops": 311.26626928654525, "fwd_speedup_vs_fav2": 1.0861543736863126}}
+::orx:: {"step": 34}
+
+=== fig7_bottom repeat 2: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav2']
+/home/omerkus/.cache/flexattn-repro/venv-9c5254b82d8a/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:858.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:860.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:862.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:554.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k MHA", "repeat": 2, "flex_fwd_tflops": 232.70526837632514, "fwd_speedup_vs_fav2": 0.716377558024924}}
+::orx:: {"step": 35}
+
+=== fig7_bottom repeat 2: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "noop 16k GQA", "repeat": 2, "flex_fwd_tflops": 424.11214689984945, "fwd_speedup_vs_cudnn": 0.7521012314150967, "fwd_speedup_vs_fav2": 1.2074525675643983}}
+::orx:: {"step": 36}
+
+=== fig7_bottom repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "causal 16k GQA", "repeat": 2, "flex_fwd_tflops": 418.6778189042236, "fwd_speedup_vs_cudnn": 0.766224572430696, "fwd_speedup_vs_fav2": 1.2538920560689188}}
+::orx:: {"step": 37}
+
+=== fig7_bottom repeat 2: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "alibi 16k GQA", "repeat": 2, "flex_fwd_tflops": 343.92321532723537, "fwd_speedup_vs_cudnn": 3.0111173832135827, "fwd_speedup_vs_fav2": 1.182318050614888}}
+::orx:: {"step": 38}
+
+=== fig7_bottom repeat 2: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "sliding_window 16k GQA", "repeat": 2, "flex_fwd_tflops": 271.5238981362914, "fwd_speedup_vs_cudnn": 30.67738113302576, "fwd_speedup_vs_fav2": 1.4551793371568176}}
+::orx:: {"step": 39}
+
+=== fig7_bottom repeat 2: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "prefix_lm 16k GQA", "repeat": 2, "flex_fwd_tflops": 413.38667935918505, "fwd_speedup_vs_cudnn": 3.6153077878994004}}
+::orx:: {"step": 40}
+
+=== fig7_bottom repeat 2: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "softcap 16k GQA", "repeat": 2, "flex_fwd_tflops": 329.5017647272942, "fwd_speedup_vs_fav2": 1.1355887575500452}}
+::orx:: {"step": 41}
+
+=== fig7_bottom repeat 2: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav2']
+::orx:: {"row": "fig7_bottom", "m": {"config": "document_mask 16k GQA", "repeat": 2, "flex_fwd_tflops": 241.29407679345516, "fwd_speedup_vs_fav2": 0.7307435200154504}}
+::orx:: {"step": 42}
+::orx:: {"phase": "fig7_bottom_fa3", "step": 0, "of": 42, "unit": "configs"}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_bottom_fa3 repeat 0: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k MHA", "repeat": 0, "flex_fwd_tflops": 418.9584579585584, "fwd_speedup_vs_cudnn": 0.7288966924589521, "fwd_speedup_vs_fav3": 0.7076784978011444}}
+::orx:: {"step": 1}
+
+=== fig7_bottom_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k MHA", "repeat": 0, "flex_fwd_tflops": 406.14840599241074, "fwd_speedup_vs_cudnn": 0.7195377754146611, "fwd_speedup_vs_fav3": 0.6853746690307083}}
+::orx:: {"step": 2}
+
+=== fig7_bottom_fa3 repeat 0: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (4, 16, 16384, 16, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k MHA", "repeat": 0, "flex_fwd_tflops": 305.8714257307817, "fwd_speedup_vs_cudnn": 2.642108448470932}}
+::orx:: {"step": 3}
+
+=== fig7_bottom_fa3 repeat 0: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k MHA", "repeat": 0, "flex_fwd_tflops": 270.6219669347468, "fwd_speedup_vs_cudnn": 31.584218139501253, "fwd_speedup_vs_fav3": 0.778517371880559}}
+::orx:: {"step": 4}
+
+=== fig7_bottom_fa3 repeat 0: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k MHA", "repeat": 0, "flex_fwd_tflops": 398.8655433457561, "fwd_speedup_vs_cudnn": 3.563937176812981}}
+::orx:: {"step": 5}
+
+=== fig7_bottom_fa3 repeat 0: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k MHA", "repeat": 0, "flex_fwd_tflops": 310.81577273052295, "fwd_speedup_vs_fav3": 0.790196031201118}}
+::orx:: {"step": 6}
+
+=== fig7_bottom_fa3 repeat 0: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+/home/omerkus/.cache/flexattn-repro/venv-fa3-a1722d423af4/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:915.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:917.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:919.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:597.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k MHA", "repeat": 0, "flex_fwd_tflops": 232.14911118328845, "fwd_speedup_vs_fav3": 0.4034901225181173}}
+::orx:: {"step": 7}
+
+=== fig7_bottom_fa3 repeat 0: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k GQA", "repeat": 0, "flex_fwd_tflops": 421.7483426620044, "fwd_speedup_vs_cudnn": 0.7422284832988116, "fwd_speedup_vs_fav3": 0.7525980221257239}}
+::orx:: {"step": 8}
+
+=== fig7_bottom_fa3 repeat 0: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k GQA", "repeat": 0, "flex_fwd_tflops": 417.9808143409508, "fwd_speedup_vs_cudnn": 0.759744950972291, "fwd_speedup_vs_fav3": 0.730864005619688}}
+::orx:: {"step": 9}
+
+=== fig7_bottom_fa3 repeat 0: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (32, 16, 16384, 2, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k GQA", "repeat": 0, "flex_fwd_tflops": 321.1126815275796, "fwd_speedup_vs_cudnn": 2.799286316491187}}
+::orx:: {"step": 10}
+
+=== fig7_bottom_fa3 repeat 0: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k GQA", "repeat": 0, "flex_fwd_tflops": 275.3917302810463, "fwd_speedup_vs_cudnn": 31.07768113937667, "fwd_speedup_vs_fav3": 0.7753310627958699}}
+::orx:: {"step": 11}
+
+=== fig7_bottom_fa3 repeat 0: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k GQA", "repeat": 0, "flex_fwd_tflops": 411.0439758757273, "fwd_speedup_vs_cudnn": 3.595538893152119}}
+::orx:: {"step": 12}
+
+=== fig7_bottom_fa3 repeat 0: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k GQA", "repeat": 0, "flex_fwd_tflops": 323.22127382464265, "fwd_speedup_vs_fav3": 0.8302040934057555}}
+::orx:: {"step": 13}
+
+=== fig7_bottom_fa3 repeat 0: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k GQA", "repeat": 0, "flex_fwd_tflops": 236.89035296822007, "fwd_speedup_vs_fav3": 0.43508321844873377}}
+::orx:: {"step": 14}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_bottom_fa3 repeat 1: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k MHA", "repeat": 1, "flex_fwd_tflops": 414.208879376484, "fwd_speedup_vs_cudnn": 0.7069164917741785, "fwd_speedup_vs_fav3": 0.7089738940599355}}
+::orx:: {"step": 15}
+
+=== fig7_bottom_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k MHA", "repeat": 1, "flex_fwd_tflops": 405.56074901595565, "fwd_speedup_vs_cudnn": 0.7133659777394751, "fwd_speedup_vs_fav3": 0.6956031354769119}}
+::orx:: {"step": 16}
+
+=== fig7_bottom_fa3 repeat 1: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (4, 16, 16384, 16, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k MHA", "repeat": 1, "flex_fwd_tflops": 302.9033549756768, "fwd_speedup_vs_cudnn": 2.628044497066399}}
+::orx:: {"step": 17}
+
+=== fig7_bottom_fa3 repeat 1: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k MHA", "repeat": 1, "flex_fwd_tflops": 269.74478597639745, "fwd_speedup_vs_cudnn": 31.324488732435288, "fwd_speedup_vs_fav3": 0.7756900701814893}}
+::orx:: {"step": 18}
+
+=== fig7_bottom_fa3 repeat 1: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k MHA", "repeat": 1, "flex_fwd_tflops": 399.5225920924459, "fwd_speedup_vs_cudnn": 3.570900712682364}}
+::orx:: {"step": 19}
+
+=== fig7_bottom_fa3 repeat 1: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k MHA", "repeat": 1, "flex_fwd_tflops": 309.3390836441419, "fwd_speedup_vs_fav3": 0.7879486655728908}}
+::orx:: {"step": 20}
+
+=== fig7_bottom_fa3 repeat 1: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+/home/omerkus/.cache/flexattn-repro/venv-fa3-a1722d423af4/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:915.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:917.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:919.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:597.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k MHA", "repeat": 1, "flex_fwd_tflops": 229.98133194311868, "fwd_speedup_vs_fav3": 0.4035445474651612}}
+::orx:: {"step": 21}
+
+=== fig7_bottom_fa3 repeat 1: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k GQA", "repeat": 1, "flex_fwd_tflops": 420.78006215273456, "fwd_speedup_vs_cudnn": 0.7461455475922126, "fwd_speedup_vs_fav3": 0.745559244045049}}
+::orx:: {"step": 22}
+
+=== fig7_bottom_fa3 repeat 1: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k GQA", "repeat": 1, "flex_fwd_tflops": 418.2065185799149, "fwd_speedup_vs_cudnn": 0.7652631169182738, "fwd_speedup_vs_fav3": 0.7303119443213323}}
+::orx:: {"step": 23}
+
+=== fig7_bottom_fa3 repeat 1: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (32, 16, 16384, 2, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k GQA", "repeat": 1, "flex_fwd_tflops": 321.03217510895615, "fwd_speedup_vs_cudnn": 2.7975978368414114}}
+::orx:: {"step": 24}
+
+=== fig7_bottom_fa3 repeat 1: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k GQA", "repeat": 1, "flex_fwd_tflops": 275.07882372820376, "fwd_speedup_vs_cudnn": 31.036170021593154, "fwd_speedup_vs_fav3": 0.7768194342605581}}
+::orx:: {"step": 25}
+
+=== fig7_bottom_fa3 repeat 1: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k GQA", "repeat": 1, "flex_fwd_tflops": 411.43590319349494, "fwd_speedup_vs_cudnn": 3.5974055315726856}}
+::orx:: {"step": 26}
+
+=== fig7_bottom_fa3 repeat 1: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k GQA", "repeat": 1, "flex_fwd_tflops": 323.1015685753557, "fwd_speedup_vs_fav3": 0.8267274339009401}}
+::orx:: {"step": 27}
+
+=== fig7_bottom_fa3 repeat 1: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k GQA", "repeat": 1, "flex_fwd_tflops": 236.90544657257382, "fwd_speedup_vs_fav3": 0.4348497061794624}}
+::orx:: {"step": 28}
+flash_attn_3 3.0.1 with PyTorch 2.9.1+cu128
+
+=== fig7_bottom_fa3 repeat 2: noop shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k MHA", "repeat": 2, "flex_fwd_tflops": 420.4923351292828, "fwd_speedup_vs_cudnn": 0.7194526098768745, "fwd_speedup_vs_fav3": 0.6833573523859654}}
+::orx:: {"step": 29}
+
+=== fig7_bottom_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k MHA", "repeat": 2, "flex_fwd_tflops": 403.55588098491114, "fwd_speedup_vs_cudnn": 0.7089953364732524, "fwd_speedup_vs_fav3": 0.6744836532742948}}
+::orx:: {"step": 30}
+
+=== fig7_bottom_fa3 repeat 2: alibi shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (4, 16, 16384, 16, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k MHA", "repeat": 2, "flex_fwd_tflops": 308.40279793331905, "fwd_speedup_vs_cudnn": 2.6753962714406776}}
+::orx:: {"step": 31}
+
+=== fig7_bottom_fa3 repeat 2: sliding_window shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k MHA", "repeat": 2, "flex_fwd_tflops": 269.6355380269744, "fwd_speedup_vs_cudnn": 31.2426984318721, "fwd_speedup_vs_fav3": 0.7782108988080976}}
+::orx:: {"step": 32}
+
+=== fig7_bottom_fa3 repeat 2: prefix_lm shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k MHA", "repeat": 2, "flex_fwd_tflops": 399.31246303410677, "fwd_speedup_vs_cudnn": 3.5470468320732618}}
+::orx:: {"step": 33}
+
+=== fig7_bottom_fa3 repeat 2: softcap shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k MHA", "repeat": 2, "flex_fwd_tflops": 308.90098888951786, "fwd_speedup_vs_fav3": 0.8031590430609893}}
+::orx:: {"step": 34}
+
+=== fig7_bottom_fa3 repeat 2: document_mask shape(B,Hq,M,Hkv,N,D)=(4, 16, 16384, 16, 16384, 64) backends=['cudnn', 'fav3']
+/home/omerkus/.cache/flexattn-repro/venv-fa3-a1722d423af4/lib/python3.12/site-packages/torch/nested/__init__.py:117: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  return torch._nested_tensor_from_tensor_list(ts, dtype, None, device, None)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:915.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:917.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:919.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+/home/omerkus/.orx/engine/runs/73bab796-d1a8-4d20-a34d-5080d4dabd8a/repo/bench/../third_party/pytorch_benchmarks/score_mod.py:241: UserWarning: Experimental cuDNN SDPA nested tensor support is not enabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:597.)
+  out_eager = eager_sdpa(query=q_eager, key=k_eager, value=v_eager)
+[SKIP] SDPA Backend cudnn for shape (4, 16, 16384, 16, 16384, 64). 
+			Error encountered: No available kernel. Aborting execution. 
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k MHA", "repeat": 2, "flex_fwd_tflops": 228.51225243255854, "fwd_speedup_vs_fav3": 0.39793782079351125}}
+::orx:: {"step": 35}
+
+=== fig7_bottom_fa3 repeat 2: noop shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "noop 16k GQA", "repeat": 2, "flex_fwd_tflops": 420.8005202969353, "fwd_speedup_vs_cudnn": 0.7461677912846213, "fwd_speedup_vs_fav3": 0.760526815184805}}
+::orx:: {"step": 36}
+
+=== fig7_bottom_fa3 repeat 2: causal shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "causal 16k GQA", "repeat": 2, "flex_fwd_tflops": 418.258202106748, "fwd_speedup_vs_cudnn": 0.7521241402268297, "fwd_speedup_vs_fav3": 0.7277955106955301}}
+::orx:: {"step": 37}
+
+=== fig7_bottom_fa3 repeat 2: alibi shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+[SKIP] fav3 on alibi (32, 16, 16384, 2, 16384, 64): TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "alibi 16k GQA", "repeat": 2, "flex_fwd_tflops": 319.34596111963475, "fwd_speedup_vs_cudnn": 2.8008154323177337}}
+::orx:: {"step": 38}
+
+=== fig7_bottom_fa3 repeat 2: sliding_window shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "sliding_window 16k GQA", "repeat": 2, "flex_fwd_tflops": 275.46296280527065, "fwd_speedup_vs_cudnn": 31.09178335539079, "fwd_speedup_vs_fav3": 0.7824619819572647}}
+::orx:: {"step": 39}
+
+=== fig7_bottom_fa3 repeat 2: prefix_lm shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "prefix_lm 16k GQA", "repeat": 2, "flex_fwd_tflops": 410.6545933508976, "fwd_speedup_vs_cudnn": 3.592603111998479}}
+::orx:: {"step": 40}
+
+=== fig7_bottom_fa3 repeat 2: softcap shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "softcap 16k GQA", "repeat": 2, "flex_fwd_tflops": 322.7210146505204, "fwd_speedup_vs_fav3": 0.8289804812706376}}
+::orx:: {"step": 41}
+
+=== fig7_bottom_fa3 repeat 2: document_mask shape(B,Hq,M,Hkv,N,D)=(32, 16, 16384, 2, 16384, 64) backends=['cudnn', 'fav3']
+::orx:: {"row": "fig7_bottom_fa3", "m": {"config": "document_mask 16k GQA", "repeat": 2, "flex_fwd_tflops": 236.64407999866967, "fwd_speedup_vs_fav3": 0.4354347680200911}}
+::orx:: {"step": 42}
+::orx:: {"phase": "fig9_numeric"}
+noop    bfloat16  flex            rmse=8.268e-05 
+noop    bfloat16  sdpa_math       rmse=6.109e-05 
+noop    bfloat16  sdpa_efficient  rmse=8.256e-05 
+noop    bfloat16  sdpa_flash      rmse=8.270e-05 
+noop    bfloat16  sdpa_cudnn      rmse=8.289e-05 
+noop    bfloat16  flash_attn_3_pkg rmse=8.276e-05 
+noop    float16   flex            rmse=1.033e-05 
+noop    float16   sdpa_math       rmse=7.633e-06 
+noop    float16   sdpa_efficient  rmse=1.032e-05 
+noop    float16   sdpa_flash      rmse=1.034e-05 
+noop    float16   sdpa_cudnn      rmse=1.036e-05 
+noop    float16   flash_attn_3_pkg rmse=1.034e-05 
+causal  bfloat16  flex            rmse=1.870e-04 
+causal  bfloat16  sdpa_math       rmse=1.482e-04 
+causal  bfloat16  sdpa_efficient  rmse=1.865e-04 
+causal  bfloat16  sdpa_flash      rmse=1.870e-04 
+causal  bfloat16  sdpa_cudnn      rmse=1.878e-04 
+causal  bfloat16  flash_attn_3_pkg rmse=1.870e-04 
+causal  float16   flex            rmse=2.330e-05 
+causal  float16   sdpa_math       rmse=1.844e-05 
+causal  float16   sdpa_efficient  rmse=2.325e-05 
+causal  float16   sdpa_flash      rmse=2.330e-05 
+causal  float16   sdpa_cudnn      rmse=2.340e-05 
+causal  float16   flash_attn_3_pkg rmse=2.330e-05 
+::orx:: {"phase": "summary"}
+# FlexAttention reproduction: results
+
+Environment: `{"python": "3.12.3", "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39", "torch": "2.8.0+cu128", "cuda_runtime": "12.8", "cudnn": 91002, "gpu": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 79.2, "triton": "3.4.0", "flash_attn": "2.8.3.post2", "flash_attn_3": "missing (ModuleNotFoundError)", "numpy": "2.5.5", "attn_gym": "0.0.4", "driver": "580.159.04, 700.00 W"}`
+
+## Paper's claims next to this reproduction
+
+| claim | paper | this reproduction |
+|---|---|---|
+| Causal mask, forward, FlexAttention vs FlashAttention-2 (1k-64k tokens) | 1.00x-1.22x | 1.02x-1.29x (8 configs) |
+| Causal mask, backward, FlexAttention vs FlashAttention-2 (1k-64k tokens) | 0.86x-1.05x | 0.99x-1.07x (8 configs) |
+| Variants FlashAttention-2 supports, forward and backward, 16k tokens | 0.68x-1.43x | 0.72x-1.46x (24 configs) |
+| Causal mask (1k-64k tokens), forward, FlexAttention vs FlashAttention-3 | plotted, no range stated | 0.69x-0.83x (8 configs) |
+| Causal mask (1k-64k tokens), backward, FlexAttention vs FlashAttention-3 | plotted, no range stated | 0.56x-0.82x (8 configs) |
+| Variants FlashAttention-3 supports, 16k tokens, forward, FlexAttention vs FlashAttention-3 | plotted, no range stated | 0.40x-0.83x (10 configs) |
+| Variants FlashAttention-3 supports, 16k tokens, backward, FlexAttention vs FlashAttention-3 | plotted, no range stated | 0.48x-0.75x (10 configs) |
+
+## Measurements
+
+### fig7_bottom: median over repeats
+
+| config | flex fwd TFLOPS | cudnn fwd TFLOPS | fav2 fwd TFLOPS | flex bwd TFLOPS | cudnn bwd TFLOPS | fav2 bwd TFLOPS | fwd flex / cudnn | fwd flex / fav2 | bwd flex / cudnn | bwd flex / fav2 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| alibi, 16k, MHA (Hq=16, Hkv=16) | 328.8 | 115.3 | 287.2 | 297.1 | 143.6 | 291.6 | 2.85x | 1.14x | 2.07x | 1.02x |
+| causal, 16k, MHA (Hq=16, Hkv=16) | 407.8 | 568.4 | 326.0 | 323.5 | 444.5 | 304.2 | 0.72x | 1.25x | 0.73x | 1.06x |
+| document_mask, 16k, MHA (Hq=16, Hkv=16) | 232.7 | n/a | 321.4 | 263.4 | n/a | 294.7 | n/a | 0.72x | n/a | 0.89x |
+| noop, 16k, MHA (Hq=16, Hkv=16) | 417.0 | 579.5 | 346.1 | 334.2 | 484.5 | 316.5 | 0.72x | 1.20x | 0.69x | 1.06x |
+| prefix_lm, 16k, MHA (Hq=16, Hkv=16) | 402.0 | 112.2 | n/a | 319.6 | 143.8 | n/a | 3.58x | n/a | 2.22x | n/a |
+| sliding_window, 16k, MHA (Hq=16, Hkv=16) | 274.6 | 8.7 | 196.1 | 176.5 | 11.0 | 177.2 | 31.64x | 1.40x | 16.08x | 1.00x |
+| softcap, 16k, MHA (Hq=16, Hkv=16) | 313.1 | n/a | 287.3 | 248.9 | n/a | 231.2 | n/a | 1.09x | n/a | 1.08x |
+| alibi, 16k, GQA (Hq=16, Hkv=2) | 343.9 | 113.7 | 292.2 | 294.5 | 144.0 | 292.8 | 3.02x | 1.18x | 2.04x | 1.01x |
+| causal, 16k, GQA (Hq=16, Hkv=2) | 418.6 | 546.9 | 333.9 | 320.2 | 437.5 | 304.9 | 0.77x | 1.25x | 0.73x | 1.05x |
+| document_mask, 16k, GQA (Hq=16, Hkv=2) | 241.3 | n/a | 330.0 | 304.4 | n/a | 296.1 | n/a | 0.73x | n/a | 1.03x |
+| noop, 16k, GQA (Hq=16, Hkv=2) | 424.1 | 563.9 | 350.8 | 329.1 | 478.8 | 317.3 | 0.75x | 1.21x | 0.69x | 1.04x |
+| prefix_lm, 16k, GQA (Hq=16, Hkv=2) | 413.4 | 114.2 | n/a | 318.1 | 143.4 | n/a | 3.62x | n/a | 2.22x | n/a |
+| sliding_window, 16k, GQA (Hq=16, Hkv=2) | 271.5 | 8.9 | 186.6 | 202.6 | 11.0 | 188.9 | 30.68x | 1.46x | 18.43x | 1.07x |
+| softcap, 16k, GQA (Hq=16, Hkv=2) | 329.0 | n/a | 288.9 | 244.4 | n/a | 232.0 | n/a | 1.14x | n/a | 1.05x |
+
+### fig7_bottom_fa3: median over repeats
+
+| config | flex fwd TFLOPS | cudnn fwd TFLOPS | fav3 fwd TFLOPS | flex bwd TFLOPS | cudnn bwd TFLOPS | fav3 bwd TFLOPS | fwd flex / cudnn | fwd flex / fav3 | bwd flex / cudnn | bwd flex / fav3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| alibi, 16k, MHA (Hq=16, Hkv=16) | 305.9 | 115.3 | n/a | 304.8 | 143.7 | n/a | 2.65x | n/a | 2.12x | n/a |
+| causal, 16k, MHA (Hq=16, Hkv=16) | 405.6 | 568.5 | 592.6 | 324.9 | 447.5 | 567.0 | 0.71x | 0.68x | 0.73x | 0.57x |
+| document_mask, 16k, MHA (Hq=16, Hkv=16) | 230.0 | n/a | 574.2 | 267.3 | n/a | 552.6 | n/a | 0.40x | n/a | 0.48x |
+| noop, 16k, MHA (Hq=16, Hkv=16) | 419.0 | 584.5 | 592.0 | 336.3 | 483.5 | 574.9 | 0.72x | 0.71x | 0.70x | 0.58x |
+| prefix_lm, 16k, MHA (Hq=16, Hkv=16) | 399.3 | 111.9 | n/a | 325.1 | 143.8 | n/a | 3.57x | n/a | 2.26x | n/a |
+| sliding_window, 16k, MHA (Hq=16, Hkv=16) | 269.7 | 8.6 | 347.6 | 178.7 | 11.0 | 261.1 | 31.32x | 0.78x | 16.28x | 0.68x |
+| softcap, 16k, MHA (Hq=16, Hkv=16) | 309.3 | n/a | 392.6 | 252.6 | n/a | 447.0 | n/a | 0.79x | n/a | 0.57x |
+| alibi, 16k, GQA (Hq=16, Hkv=2) | 321.0 | 114.7 | n/a | 304.0 | 143.9 | n/a | 2.80x | n/a | 2.11x | n/a |
+| causal, 16k, GQA (Hq=16, Hkv=2) | 418.2 | 550.2 | 572.6 | 317.4 | 436.8 | 553.2 | 0.76x | 0.73x | 0.73x | 0.57x |
+| document_mask, 16k, GQA (Hq=16, Hkv=2) | 236.9 | n/a | 544.5 | 304.8 | n/a | 550.7 | n/a | 0.44x | n/a | 0.55x |
+| noop, 16k, GQA (Hq=16, Hkv=2) | 420.8 | 563.9 | 560.4 | 329.1 | 478.5 | 555.7 | 0.75x | 0.75x | 0.69x | 0.59x |
+| prefix_lm, 16k, GQA (Hq=16, Hkv=2) | 411.0 | 114.3 | n/a | 319.1 | 143.3 | n/a | 3.60x | n/a | 2.23x | n/a |
+| sliding_window, 16k, GQA (Hq=16, Hkv=2) | 275.4 | 8.9 | 354.1 | 205.9 | 11.0 | 275.9 | 31.08x | 0.78x | 18.66x | 0.75x |
+| softcap, 16k, GQA (Hq=16, Hkv=2) | 323.1 | n/a | 389.3 | 248.2 | n/a | 436.0 | n/a | 0.83x | n/a | 0.57x |
+
+### fig7_top: median over repeats
+
+| config | flex fwd TFLOPS | cudnn fwd TFLOPS | fav2 fwd TFLOPS | flex bwd TFLOPS | cudnn bwd TFLOPS | fav2 bwd TFLOPS | fwd flex / cudnn | fwd flex / fav2 | bwd flex / cudnn | bwd flex / fav2 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| causal, 1k, MHA (Hq=16, Hkv=16) | 288.0 | 372.2 | 281.0 | 176.7 | 209.6 | 178.2 | 0.77x | 1.02x | 0.84x | 0.99x |
+| causal, 4k, MHA (Hq=16, Hkv=16) | 380.0 | 505.4 | 315.9 | 274.7 | 362.3 | 261.0 | 0.75x | 1.20x | 0.76x | 1.05x |
+| causal, 16k, MHA (Hq=16, Hkv=16) | 408.0 | 568.2 | 328.2 | 322.9 | 445.5 | 304.1 | 0.72x | 1.24x | 0.72x | 1.06x |
+| causal, 64k, MHA (Hq=16, Hkv=16) | 422.1 | 562.6 | 328.0 | 335.3 | 464.2 | 316.9 | 0.75x | 1.29x | 0.72x | 1.06x |
+| causal, 1k, GQA (Hq=16, Hkv=2) | 300.7 | 383.1 | 290.7 | 206.5 | 230.2 | 195.3 | 0.78x | 1.03x | 0.90x | 1.06x |
+| causal, 4k, GQA (Hq=16, Hkv=2) | 397.9 | 504.1 | 324.6 | 288.1 | 375.9 | 269.6 | 0.79x | 1.23x | 0.77x | 1.07x |
+| causal, 16k, GQA (Hq=16, Hkv=2) | 419.8 | 553.3 | 334.0 | 322.7 | 439.4 | 305.4 | 0.76x | 1.26x | 0.73x | 1.06x |
+| causal, 64k, GQA (Hq=16, Hkv=2) | 426.5 | 560.5 | 331.3 | 324.1 | 455.4 | 313.0 | 0.76x | 1.29x | 0.71x | 1.04x |
+
+### fig7_top_fa3: median over repeats
+
+| config | flex fwd TFLOPS | cudnn fwd TFLOPS | fav3 fwd TFLOPS | flex bwd TFLOPS | cudnn bwd TFLOPS | fav3 bwd TFLOPS | fwd flex / cudnn | fwd flex / fav3 | bwd flex / cudnn | bwd flex / fav3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| causal, 1k, MHA (Hq=16, Hkv=16) | 288.2 | 371.2 | 346.6 | 179.2 | 209.5 | 231.9 | 0.78x | 0.83x | 0.86x | 0.77x |
+| causal, 4k, MHA (Hq=16, Hkv=16) | 374.7 | 510.4 | 527.1 | 274.4 | 360.1 | 446.0 | 0.73x | 0.71x | 0.76x | 0.62x |
+| causal, 16k, MHA (Hq=16, Hkv=16) | 406.2 | 564.3 | 588.6 | 324.5 | 443.3 | 562.8 | 0.72x | 0.69x | 0.73x | 0.58x |
+| causal, 64k, MHA (Hq=16, Hkv=16) | 424.9 | 570.5 | 590.7 | 343.6 | 466.2 | 591.8 | 0.74x | 0.72x | 0.74x | 0.58x |
+| causal, 1k, GQA (Hq=16, Hkv=2) | 299.5 | 386.2 | 395.3 | 210.0 | 230.2 | 255.3 | 0.78x | 0.76x | 0.91x | 0.82x |
+| causal, 4k, GQA (Hq=16, Hkv=2) | 394.0 | 504.5 | 518.7 | 287.6 | 377.3 | 463.4 | 0.78x | 0.76x | 0.76x | 0.62x |
+| causal, 16k, GQA (Hq=16, Hkv=2) | 418.0 | 552.4 | 572.8 | 320.0 | 440.4 | 556.0 | 0.76x | 0.73x | 0.73x | 0.58x |
+| causal, 64k, GQA (Hq=16, Hkv=2) | 427.3 | 561.6 | 580.7 | 319.4 | 457.9 | 570.7 | 0.76x | 0.74x | 0.70x | 0.56x |
+
+### Control: the same test in both environments, time with PyTorch 2.9 / time with PyTorch 2.8
+
+| config | flex fwd | flex bwd | cudnn fwd | cudnn bwd |
+|---|---|---|---|---|
+| alibi, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.071 | 0.969 | 0.991 | 1.001 |
+| alibi, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.075 | 0.975 | 1.000 | 0.999 |
+| causal, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.001 | 1.009 | 0.994 | 1.002 |
+| causal, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.006 | 0.996 | 1.000 | 0.993 |
+| document_mask, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.019 | 0.999 | n/a | n/a |
+| document_mask, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.012 | 0.986 | n/a | n/a |
+| noop, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.008 | 1.000 | 1.000 | 1.001 |
+| noop, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 0.995 | 0.994 | 0.991 | 1.002 |
+| prefix_lm, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.006 | 0.997 | 0.999 | 1.001 |
+| prefix_lm, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.007 | 0.983 | 1.002 | 1.000 |
+| sliding_window, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 0.986 | 0.984 | 0.999 | 0.997 |
+| sliding_window, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.018 | 0.987 | 1.008 | 0.999 |
+| softcap, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom] | 1.018 | 0.985 | n/a | n/a |
+| softcap, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom] | 1.012 | 0.985 | n/a | n/a |
+| causal, 1k, GQA (Hq=16, Hkv=2) [fig7_top] | 1.004 | 0.984 | 0.992 | 1.000 |
+| causal, 4k, GQA (Hq=16, Hkv=2) [fig7_top] | 1.010 | 1.002 | 0.999 | 0.996 |
+| causal, 16k, GQA (Hq=16, Hkv=2) [fig7_top] | 1.004 | 1.009 | 1.002 | 0.998 |
+| causal, 64k, GQA (Hq=16, Hkv=2) [fig7_top] | 0.998 | 1.015 | 0.998 | 0.995 |
+| causal, 1k, MHA (Hq=16, Hkv=16) [fig7_top] | 1.000 | 0.986 | 1.003 | 1.001 |
+| causal, 4k, MHA (Hq=16, Hkv=16) [fig7_top] | 1.014 | 1.001 | 0.990 | 1.006 |
+| causal, 16k, MHA (Hq=16, Hkv=16) [fig7_top] | 1.004 | 0.995 | 1.007 | 1.005 |
+| causal, 64k, MHA (Hq=16, Hkv=16) [fig7_top] | 0.993 | 0.976 | 0.986 | 0.996 |
+
+Run-to-run spread of FlexAttention forward time, (max - min) / median over repeats: median 0.3%, worst 1.8%.
+
+### fig9_numeric: RMSE against a float64 reference
+
+| variant | dtype | implementation | RMSE |
+|---|---|---|---|
+| noop | bfloat16 | flex | 8.268e-05 |
+| noop | bfloat16 | sdpa_math | 6.109e-05 |
+| noop | bfloat16 | sdpa_efficient | 8.256e-05 |
+| noop | bfloat16 | sdpa_flash | 8.270e-05 |
+| noop | bfloat16 | sdpa_cudnn | 8.289e-05 |
+| noop | bfloat16 | flash_attn_3_pkg | 8.276e-05 |
+| noop | float16 | flex | 1.033e-05 |
+| noop | float16 | sdpa_math | 7.633e-06 |
+| noop | float16 | sdpa_efficient | 1.032e-05 |
+| noop | float16 | sdpa_flash | 1.034e-05 |
+| noop | float16 | sdpa_cudnn | 1.036e-05 |
+| noop | float16 | flash_attn_3_pkg | 1.034e-05 |
+| causal | bfloat16 | flex | 1.870e-04 |
+| causal | bfloat16 | sdpa_math | 1.482e-04 |
+| causal | bfloat16 | sdpa_efficient | 1.865e-04 |
+| causal | bfloat16 | sdpa_flash | 1.870e-04 |
+| causal | bfloat16 | sdpa_cudnn | 1.878e-04 |
+| causal | bfloat16 | flash_attn_3_pkg | 1.870e-04 |
+| causal | float16 | flex | 2.330e-05 |
+| causal | float16 | sdpa_math | 1.844e-05 |
+| causal | float16 | sdpa_efficient | 2.325e-05 |
+| causal | float16 | sdpa_flash | 2.330e-05 |
+| causal | float16 | sdpa_cudnn | 2.340e-05 |
+| causal | float16 | flash_attn_3_pkg | 2.330e-05 |
+
+### Not measured (out of memory, unsupported by that baseline, or failed)
+
+- document_mask, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom]: cudnn
+- document_mask, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom]: cudnn
+- prefix_lm, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom]: fav2
+- prefix_lm, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom]: fav2
+- softcap, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom]: cudnn
+- softcap, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom]: cudnn
+- alibi, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom_fa3]: fav3
+- alibi, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom_fa3]: fav3
+- document_mask, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom_fa3]: cudnn
+- document_mask, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom_fa3]: cudnn
+- prefix_lm, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom_fa3]: fav3
+- prefix_lm, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom_fa3]: fav3
+- softcap, 16k, GQA (Hq=16, Hkv=2) [fig7_bottom_fa3]: cudnn
+- softcap, 16k, MHA (Hq=16, Hkv=16) [fig7_bottom_fa3]: cudnn
+
+::orx:: {"row": "claims", "m": {"claim": "causal_fwd_vs_fa2", "paper": "1.00x-1.22x", "ours": "1.02x-1.29x (8 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "causal_bwd_vs_fa2", "paper": "0.86x-1.05x", "ours": "0.99x-1.07x (8 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "variants_vs_fa2", "paper": "0.68x-1.43x", "ours": "0.72x-1.46x (24 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "causal_fwd_vs_fa3", "paper": "plotted, no range stated", "ours": "0.69x-0.83x (8 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "causal_bwd_vs_fa3", "paper": "plotted, no range stated", "ours": "0.56x-0.82x (8 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "variants_fwd_vs_fa3", "paper": "plotted, no range stated", "ours": "0.40x-0.83x (10 configs)"}}
+::orx:: {"row": "claims", "m": {"claim": "variants_bwd_vs_fa3", "paper": "plotted, no range stated", "ours": "0.48x-0.75x (10 configs)"}}
+::orx:: {"m": {"causal_fwd_vs_fa2_min": 1.0249, "causal_fwd_vs_fa2_max": 1.2871, "causal_bwd_vs_fa2_min": 0.9915, "causal_bwd_vs_fa2_max": 1.0685, "variants_vs_fa2_min": 0.7241, "variants_vs_fa2_max": 1.4552, "causal_fwd_vs_fa3_min": 0.6901, "causal_fwd_vs_fa3_max": 0.8313, "causal_bwd_vs_fa3_min": 0.5596, "causal_bwd_vs_fa3_max": 0.8225, "variants_fwd_vs_fa3_min": 0.4005, "variants_fwd_vs_fa3_max": 0.8299, "variants_bwd_vs_fa3_min": 0.4836, "variants_bwd_vs_fa3_max": 0.7464, "flex_causal_fwd_tflops_max": 426.4867}}
+=====BEGIN raw.csv=====
+section,repeat,attn_type,B,Hq,M,Hkv,N,D,dtype,backend,fwd_us,bwd_us,sparsity,fwd_tflops,bwd_tflops,mem_bw_tbs,error
+fig7_top,0,causal,64,16,1024,16,1024,64,bfloat16,flex,543.4560179710388,2218.5919284820557,0.4375,286.73301436567056,175.59198269802542,0.9878829090979176,
+fig7_top,0,causal,64,16,1024,16,1024,64,bfloat16,cudnn,422.33601212501526,1866.27197265625,0.4375,368.9639948626353,208.74072012426592,1.27119378074982,
+fig7_top,0,causal,64,16,1024,16,1024,64,bfloat16,fav2,554.4959902763367,2186.8159770965576,0.4375,281.0241822133695,178.14345587379017,0.9682142367385687,
+fig7_top,0,causal,16,16,4096,16,4096,64,bfloat16,flex,1503.4559965133667,5196.991920471191,0.484375,380.0343138881619,274.8536445887896,0.35709120402928063,
+fig7_top,0,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1128.4799575805664,3942.9759979248047,0.484375,506.31370478301835,362.26752863618134,0.47574696244587117,
+fig7_top,0,causal,16,16,4096,16,4096,64,bfloat16,fav2,1808.2879781723022,5473.2160568237305,0.484375,315.9700639460634,260.9822370266432,0.29689458674753433,
+fig7_top,0,causal,4,16,16384,16,16384,64,bfloat16,flex,5477.280139923096,17238.847732543945,0.49609375,407.7785241197029,323.9075555252321,0.09801779319024168,
+fig7_top,0,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3955.712080001831,12532.64045715332,0.49609375,564.6308847753565,445.5400319038842,0.13572042179565091,
+fig7_top,0,causal,4,16,16384,16,16384,64,bfloat16,fav2,6796.383857727051,18263.744354248047,0.49609375,328.6331758775859,305.73101116700855,0.0789936123736761,
+fig7_top,0,causal,1,16,65536,16,65536,64,bfloat16,flex,21073.2479095459,65849.76196289062,0.4990234375,421.48825961623675,337.21179549826957,0.025476419881000155,
+fig7_top,0,causal,1,16,65536,16,65536,64,bfloat16,cudnn,16303.903579711914,47389.08767700195,0.4990234375,544.7852744240128,468.57446625663346,0.03292897982223508,
+fig7_top,0,causal,1,16,65536,16,65536,64,bfloat16,fav2,27081.632614135742,69684.63897705078,0.4990234375,327.9760386831263,318.65439486531415,0.019824170855924344,
+fig7_top,0,causal,512,16,1024,2,1024,64,bfloat16,flex,4140.575885772705,15090.17562866211,0.4375,301.07267492607724,206.5274600409877,0.583474176213328,
+fig7_top,0,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3253.82399559021,13536.992073059082,0.4375,383.1228300465825,230.22364402225193,0.742486104741439,
+fig7_top,0,causal,512,16,1024,2,1024,64,bfloat16,fav2,4288.79976272583,15946.784019470215,0.4375,290.6673956892056,195.43348930761636,0.5633089063744295,
+fig7_top,0,causal,128,16,4096,2,4096,64,bfloat16,flex,11534.912109375,39662.559509277344,0.484375,396.26820745803394,288.11295850049913,0.20944408428014474,
+fig7_top,0,causal,128,16,4096,2,4096,64,bfloat16,cudnn,9067.680358886719,30400.3849029541,0.484375,504.08911252460524,375.8931802475163,0.26643187765571097,
+fig7_top,0,causal,128,16,4096,2,4096,64,bfloat16,fav2,14081.088066101074,42378.753662109375,0.484375,324.61404426353016,269.64684834837624,0.1715719050018658,
+fig7_top,0,causal,32,16,16384,2,16384,64,bfloat16,flex,42561.344146728516,138414.88647460938,0.49609375,419.8208033934341,322.727889829641,0.05676322382280072,
+fig7_top,0,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32193.408966064453,101444.89288330078,0.49609375,555.0247167679281,440.3409867497958,0.07504390437640997,
+fig7_top,0,causal,32,16,16384,2,16384,64,bfloat16,fav2,53498.046875,145636.38305664062,0.49609375,333.99607531343173,306.7251691878869,0.04515901505049104,
+fig7_top,0,causal,8,16,65536,2,65536,64,bfloat16,flex,166629.37927246094,551798.8891601562,0.4990234375,426.437480575742,321.9334710649632,0.01449875834950843,
+fig7_top,0,causal,8,16,65536,2,65536,64,bfloat16,cudnn,126766.59393310547,390550.4150390625,0.4990234375,560.5342108059216,454.85172944791873,0.019058010703315705,
+fig7_top,0,causal,8,16,65536,2,65536,64,bfloat16,fav2,214447.03674316406,567548.2788085938,0.4990234375,331.3499396680896,312.99985983576585,0.011265807822252467,
+fig7_top,1,causal,64,16,1024,16,1024,64,bfloat16,flex,536.7040038108826,2204.7040462493896,0.4375,290.3402640963126,176.6980725520623,1.0003109874119298,
+fig7_top,1,causal,64,16,1024,16,1024,64,bfloat16,cudnn,418.65599155426025,1852.992057800293,0.4375,372.20721869880117,210.2367108807035,1.2823676785488414,
+fig7_top,1,causal,64,16,1024,16,1024,64,bfloat16,fav2,554.9759864807129,2186.016082763672,0.4375,280.78112567743585,178.2086410944835,0.9673768326526647,
+fig7_top,1,causal,16,16,4096,16,4096,64,bfloat16,flex,1512.7999782562256,5203.2318115234375,0.484375,377.68698856976516,274.52403082955857,0.35488558944774734,
+fig7_top,1,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1130.7519674301147,3966.111898422241,0.484375,505.29637316886897,360.15427875553297,0.4747910483146526,
+fig7_top,1,causal,16,16,4096,16,4096,64,bfloat16,fav2,1808.4160089492798,5434.52787399292,0.484375,315.94769415250454,262.8401589539553,0.29687356744421384,
+fig7_top,1,causal,4,16,16384,16,16384,64,bfloat16,flex,5466.65620803833,17320.80078125,0.49609375,408.5710033061475,322.3749929139842,0.09820828154705787,
+fig7_top,1,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3922.528028488159,12769.66381072998,0.49609375,569.4075849622045,437.2701671619655,0.1368685980318982,
+fig7_top,1,causal,4,16,16384,16,16384,64,bfloat16,fav2,6804.895877838135,18359.296798706055,0.49609375,328.2220994625375,304.1398094023699,0.07889480186588248,
+fig7_top,1,causal,1,16,65536,16,65536,64,bfloat16,flex,21044.832229614258,66281.69250488281,0.4990234375,422.0573720401099,335.01432485303826,0.025510819290092322,
+fig7_top,1,causal,1,16,65536,16,65536,64,bfloat16,cudnn,15674.367904663086,47990.272521972656,0.4990234375,566.6656952216612,462.70452943298363,0.034251519121245216,
+fig7_top,1,causal,1,16,65536,16,65536,64,bfloat16,fav2,27115.327835083008,70061.30981445312,0.4990234375,327.56847491859986,316.941212253203,0.01979953608768,
+fig7_top,1,causal,512,16,1024,2,1024,64,bfloat16,flex,4145.472049713135,15105.34381866455,0.4375,300.7170818460265,206.320073317969,0.5827850423372606,
+fig7_top,1,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3254.879951477051,13536.319732666016,0.4375,382.99853642783097,230.235079084246,0.7422452256353312,
+fig7_top,1,causal,512,16,1024,2,1024,64,bfloat16,fav2,4256.576061248779,15963.32836151123,0.4375,292.86784488899104,195.23094266946225,0.5675733428081222,
+fig7_top,1,causal,128,16,4096,2,4096,64,bfloat16,flex,11486.335754394531,39635.45608520508,0.484375,397.94404782388693,288.30997522406517,0.2103298350020544,
+fig7_top,1,causal,128,16,4096,2,4096,64,bfloat16,cudnn,9141.216278076172,30499.807357788086,0.484375,500.0340004787612,374.66785372996975,0.26428858376255876,
+fig7_top,1,causal,128,16,4096,2,4096,64,bfloat16,fav2,14080.991744995117,42384.2887878418,0.484375,324.61626478778857,269.611634139252,0.17157307864048021,
+fig7_top,1,causal,32,16,16384,2,16384,64,bfloat16,flex,42682.14416503906,138322.05200195312,0.49609375,418.63261658302036,322.94448778369224,0.05660257119835322,
+fig7_top,1,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32339.29443359375,101651.7105102539,0.49609375,552.5209503217469,439.4450817279063,0.07470537457027406,
+fig7_top,1,causal,32,16,16384,2,16384,64,bfloat16,fav2,53528.76663208008,146318.5577392578,0.49609375,333.8043974746754,305.29513769923375,0.045133098630972875,
+fig7_top,1,causal,8,16,65536,2,65536,64,bfloat16,flex,166608.0322265625,548099.7314453125,0.4990234375,426.4921188806844,324.1062192252589,0.014500616037014974,
+fig7_top,1,causal,8,16,65536,2,65536,64,bfloat16,cudnn,126626.71661376953,388501.220703125,0.4990234375,561.153401012383,457.2508971673641,0.019079063001917005,
+fig7_top,1,causal,8,16,65536,2,65536,64,bfloat16,fav2,212601.8829345703,567208.6181640625,0.4990234375,334.2256978444367,313.18729304944674,0.011363582818048303,
+fig7_top,2,causal,64,16,1024,16,1024,64,bfloat16,flex,541.0240292549133,2200.1919746398926,0.4375,288.0219246871554,177.06043836641155,0.9923235992666852,
+fig7_top,2,causal,64,16,1024,16,1024,64,bfloat16,cudnn,415.9039855003357,1858.3359718322754,0.4375,374.67008646368026,209.6321447923629,1.2908530110721113,
+fig7_top,2,causal,64,16,1024,16,1024,64,bfloat16,fav2,554.4319748878479,2183.552026748657,0.4375,281.0566296064023,178.4097428171067,0.9683260279290345,
+fig7_top,2,causal,16,16,4096,16,4096,64,bfloat16,flex,1494.52805519104,5199.711799621582,0.484375,382.3045449775545,274.7098734095138,0.35922437864933476,
+fig7_top,2,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1130.4960250854492,3938.7519359588623,0.484375,505.41077139374556,362.6560376141746,0.47489854018674704,
+fig7_top,2,causal,16,16,4096,16,4096,64,bfloat16,fav2,1812.8960132598877,5509.632110595703,0.484375,315.1669284486931,259.2572682834825,0.29613993746647227,
+fig7_top,2,causal,4,16,16384,16,16384,64,bfloat16,flex,5474.559783935547,17294.17610168457,0.49609375,407.9811527863837,322.8712947230889,0.09806649907731115,
+fig7_top,2,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3930.880069732666,12491.680145263672,0.49609375,568.1977501287387,447.0009609745847,0.1365777898272312,
+fig7_top,2,causal,4,16,16384,16,16384,64,bfloat16,fav2,6835.552215576172,18361.759185791016,0.49609375,326.75007683482903,304.0990230086962,0.07854097153652523,
+fig7_top,2,causal,1,16,65536,16,65536,64,bfloat16,flex,20981.504440307617,66225.69274902344,0.4990234375,423.33125401591917,335.2976094760056,0.025587817762420126,
+fig7_top,2,causal,1,16,65536,16,65536,64,bfloat16,cudnn,15788.67244720459,47838.497161865234,0.4990234375,562.5632310478767,464.17253429819516,0.03400354993716105,
+fig7_top,2,causal,1,16,65536,16,65536,64,bfloat16,fav2,27063.199996948242,70061.279296875,0.4990234375,328.19942160785075,316.94135030775044,0.019837673004690495,
+fig7_top,2,causal,512,16,1024,2,1024,64,bfloat16,flex,4172.671794891357,14949.824333190918,0.4375,298.7568442814606,208.46637222624815,0.5789861323284119,
+fig7_top,2,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3235.775947570801,13540.800094604492,0.4375,385.25975774060396,230.1588992072798,0.7466274374817906,
+fig7_top,2,causal,512,16,1024,2,1024,64,bfloat16,fav2,4287.680149078369,15957.856178283691,0.4375,290.74329574979095,195.29789022670533,0.5634559995150987,
+fig7_top,2,causal,128,16,4096,2,4096,64,bfloat16,flex,11395.903587341309,39705.98220825195,0.484375,401.10193191222027,287.7978764505945,0.21199890693034898,
+fig7_top,2,causal,128,16,4096,2,4096,64,bfloat16,cudnn,8949.503898620605,30251.968383789062,0.484375,510.745511320747,377.7373166912166,0.2699500588376041,
+fig7_top,2,causal,128,16,4096,2,4096,64,bfloat16,fav2,14078.880310058594,42373.92044067383,0.484375,324.6649480713553,269.67760459924733,0.17159880976287278,
+fig7_top,2,causal,32,16,16384,2,16384,64,bfloat16,flex,42519.55032348633,138673.15673828125,0.49609375,420.23345866182075,322.12682889498666,0.05681901820738517,
+fig7_top,2,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32291.80908203125,102156.15844726562,0.49609375,553.3334365935759,437.275098358553,0.0748152293933986,
+fig7_top,2,causal,32,16,16384,2,16384,64,bfloat16,fav2,53394.718170166016,146256.45446777344,0.49609375,334.6424198033826,305.42477181957656,0.04524640613891058,
+fig7_top,2,causal,8,16,65536,2,65536,64,bfloat16,flex,166610.13793945312,547252.0141601562,0.4990234375,426.48672863274646,324.6082739224637,0.01450043277005122,
+fig7_top,2,causal,8,16,65536,2,65536,64,bfloat16,cudnn,127371.23107910156,390064.75830078125,0.4990234375,557.8733288894676,455.41805030265976,0.018967541441910363,
+fig7_top,2,causal,8,16,65536,2,65536,64,bfloat16,fav2,215224.34997558594,567553.1005859375,0.4990234375,330.1532224160899,312.9972006737752,0.011225119761188966,
+fig7_top_fa3,0,causal,64,16,1024,16,1024,64,bfloat16,flex,540.6720042228699,2172.960042953491,0.4375,288.2094522944206,179.27939208237802,0.9929696892141969,
+fig7_top_fa3,0,causal,64,16,1024,16,1024,64,bfloat16,cudnn,419.74401473999023,1850.3680229187012,0.4375,371.2424161772185,210.53485074040117,1.279043638853466,
+fig7_top_fa3,0,causal,64,16,1024,16,1024,64,bfloat16,fav3,449.535995721817,1679.7120571136475,0.4375,346.63916503013274,231.9248432314148,1.1942779156938255,
+fig7_top_fa3,0,causal,16,16,4096,16,4096,64,bfloat16,flex,1522.9120254516602,5165.6317710876465,0.484375,375.17916895202563,276.5222597233719,0.352529169792836,
+fig7_top_fa3,0,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1119.4560527801514,3968.9600467681885,0.484375,510.39508578923164,359.89582999282527,0.4795819457732973,
+fig7_top_fa3,0,causal,16,16,4096,16,4096,64,bfloat16,fav3,1083.9359760284424,3185.823917388916,0.484375,527.1204948741432,448.365072044132,0.49529762262075944,
+fig7_top_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,flex,5497.24817276001,17192.224502563477,0.49609375,406.2973221248288,324.7859535738042,0.09766175641483775,
+fig7_top_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3958.944082260132,12483.5844039917,0.49609375,564.1699314866053,447.2908459956861,0.13560962237524316,
+fig7_top_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,fav3,3789.8879051208496,9921.728134155273,0.49609375,589.3359559870092,562.7843207976993,0.1416587839641871,
+fig7_top_fa3,0,causal,1,16,65536,16,65536,64,bfloat16,flex,20937.055587768555,64620.00274658203,0.4990234375,424.22997582549027,343.6291476452237,0.02564214006833131,
+fig7_top_fa3,0,causal,1,16,65536,16,65536,64,bfloat16,cudnn,15391.936302185059,47163.07067871094,0.4990234375,577.063626789768,470.8199899855825,0.034880011290313435,
+fig7_top_fa3,0,causal,1,16,65536,16,65536,64,bfloat16,fav3,14942.17586517334,37583.48846435547,0.4990234375,594.4332783927491,590.8263807309886,0.03592990183252484,
+fig7_top_fa3,0,causal,512,16,1024,2,1024,64,bfloat16,flex,4163.680076599121,14842.592239379883,0.4375,299.40202770867785,209.97246261952202,0.5802364878075151,
+fig7_top_fa3,0,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3226.0799407958984,13556.639671325684,0.4375,386.41765875040613,229.88998156762534,0.7488714316868336,
+fig7_top_fa3,0,causal,512,16,1024,2,1024,64,bfloat16,fav3,3153.5680294036865,12207.232475280762,0.4375,395.302795449675,255.30239146922784,0.7660906888559592,
+fig7_top_fa3,0,causal,128,16,4096,2,4096,64,bfloat16,flex,11601.408004760742,39728.32107543945,0.484375,393.99691338260686,287.6360503687255,0.2082436117244222,
+fig7_top_fa3,0,causal,128,16,4096,2,4096,64,bfloat16,cudnn,9060.09578704834,30545.72868347168,0.484375,504.51110586515614,374.1045918509491,0.2666549185333806,
+fig7_top_fa3,0,causal,128,16,4096,2,4096,64,bfloat16,fav3,8776.896476745605,24661.56768798828,0.484375,520.7898893280391,463.3645965453285,0.2752589267061517,
+fig7_top_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,flex,42745.44143676758,138782.21130371094,0.49609375,418.0127071471693,321.8737027845985,0.056518754346561555,
+fig7_top_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32212.417602539062,100660.60638427734,0.49609375,554.6971951517104,443.77185710990585,0.07499962076145354,
+fig7_top_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,fav3,31194.24057006836,80747.71118164062,0.49609375,572.8024586156753,553.2087978627011,0.07744760121899341,
+fig7_top_fa3,0,causal,8,16,65536,2,65536,64,bfloat16,flex,166143.9666748047,553860.2294921875,0.4990234375,427.6833767062311,320.7353087619117,0.014541118479064025,
+fig7_top_fa3,0,causal,8,16,65536,2,65536,64,bfloat16,cudnn,126208.19091796875,391274.10888671875,0.4990234375,563.0142716571603,454.01044352911913,0.019142332097686666,
+fig7_top_fa3,0,causal,8,16,65536,2,65536,64,bfloat16,fav3,122362.27416992188,312081.84814453125,0.4990234375,580.7101344665484,569.217763779873,0.019743986619969685,
+fig7_top_fa3,1,causal,64,16,1024,16,1024,64,bfloat16,flex,540.768027305603,2177.1841049194336,0.4375,288.158275526038,178.93156331600898,0.9927933695987529,
+fig7_top_fa3,1,causal,64,16,1024,16,1024,64,bfloat16,cudnn,418.720006942749,1859.8400354385376,0.4375,372.15031434909673,209.46261404042895,1.2821716256644158,
+fig7_top_fa3,1,causal,64,16,1024,16,1024,64,bfloat16,fav3,448.5439956188202,1679.103970527649,0.4375,347.4057923638422,232.00883468674112,1.1969191812707742,
+fig7_top_fa3,1,causal,16,16,4096,16,4096,64,bfloat16,flex,1524.9919891357422,5239.615917205811,0.484375,374.6674554138539,272.6177248124984,0.35204834899117116,
+fig7_top_fa3,1,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1119.0719604492188,3966.304063796997,0.484375,510.5702656213835,360.1368294675224,0.4797465497969307,
+fig7_top_fa3,1,causal,16,16,4096,16,4096,64,bfloat16,fav3,1083.5520029067993,3202.656030654907,0.484375,527.3072880334526,446.00861177961275,0.49547313886159505,
+fig7_top_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,flex,5518.59188079834,17205.82389831543,0.49609375,404.7259264486308,324.5292444069878,0.09728403976891553,
+fig7_top_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3958.2719802856445,12594.783782958984,0.49609375,564.2657257439952,443.34171394629203,0.1356326484571829,
+fig7_top_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,fav3,3822.2720623016357,9693.087577819824,0.49609375,584.3428137093558,576.0592777369613,0.14045858150576426,
+fig7_top_fa3,1,causal,1,16,65536,16,65536,64,bfloat16,flex,20903.104782104492,64556.83135986328,0.4990234375,424.9190098047129,343.96540221838774,0.025683788011225225,
+fig7_top_fa3,1,causal,1,16,65536,16,65536,64,bfloat16,cudnn,15569.375991821289,47656.51321411133,0.4990234375,570.4869989986656,465.9450506770373,0.034482493857301816,
+fig7_top_fa3,1,causal,1,16,65536,16,65536,64,bfloat16,fav3,15053.088188171387,37068.54248046875,0.4990234375,590.0534478257767,599.0339781052867,0.03566516752501786,
+fig7_top_fa3,1,causal,512,16,1024,2,1024,64,bfloat16,flex,4162.079811096191,14791.263580322266,0.4375,299.51714389053774,210.70110928900763,0.5804595811832126,
+fig7_top_fa3,1,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3230.4959297180176,13540.672302246094,0.4375,385.8894376544886,230.1610713703659,0.7478477473924195,
+fig7_top_fa3,1,causal,512,16,1024,2,1024,64,bfloat16,fav3,3160.383939743042,12199.74422454834,0.4375,394.45025713089694,255.45909707589635,0.7644384828118157,
+fig7_top_fa3,1,causal,128,16,4096,2,4096,64,bfloat16,flex,11601.696014404297,39704.03289794922,0.484375,393.98713249277455,287.8120061831361,0.20823844212091677,
+fig7_top_fa3,1,causal,128,16,4096,2,4096,64,bfloat16,cudnn,8883.071899414062,30284.639358520508,0.484375,514.565118522738,377.32981484902376,0.2719688787118065,
+fig7_top_fa3,1,causal,128,16,4096,2,4096,64,bfloat16,fav3,9091.487884521484,24669.984817504883,0.484375,502.7690739763421,463.20650160317996,0.26573418286276007,
+fig7_top_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,flex,42755.23376464844,139591.90368652344,0.49609375,417.916968751508,320.0066984778329,0.056505809728435365,
+fig7_top_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32344.54345703125,101947.45635986328,0.49609375,552.4312846437693,438.1702675864575,0.07469325103350045,
+fig7_top_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,fav3,31530.176162719727,80344.03228759766,0.49609375,566.699583312532,555.9883287044775,0.07662244230834668,
+fig7_top_fa3,1,causal,8,16,65536,2,65536,64,bfloat16,flex,166318.6492919922,556235.4125976562,0.4990234375,427.2341856390317,319.36573561096657,0.014525846104958237,
+fig7_top_fa3,1,causal,8,16,65536,2,65536,64,bfloat16,cudnn,126527.13775634766,387928.64990234375,0.4990234375,561.5950376091013,457.92578548101386,0.019094078526081235,
+fig7_top_fa3,1,causal,8,16,65536,2,65536,64,bfloat16,fav3,122482.91015625,311250.244140625,0.4990234375,580.1381808792869,570.7386100454265,0.019724540353572923,
+fig7_top_fa3,2,causal,64,16,1024,16,1024,64,bfloat16,flex,540.8639907836914,2174.463987350464,0.4375,288.1071486793064,179.15539543824715,0.9926172219786614,
+fig7_top_fa3,2,causal,64,16,1024,16,1024,64,bfloat16,cudnn,419.96800899505615,1861.184000968933,0.4375,371.044410218004,209.3113605732648,1.2783614477795142,
+fig7_top_fa3,2,causal,64,16,1024,16,1024,64,bfloat16,fav3,454.0799856185913,1684.607982635498,0.4375,343.1703381414572,231.25080703377589,1.1823267463960627,
+fig7_top_fa3,2,causal,16,16,4096,16,4096,64,bfloat16,flex,1525.4080295562744,5206.30407333374,0.484375,374.5652684562072,274.36203305070273,0.3519523311780195,
+fig7_top_fa3,2,causal,16,16,4096,16,4096,64,bfloat16,cudnn,1123.9039897918701,3940.448045730591,0.484375,508.37515774083874,362.49993748494177,0.4776839631109597,
+fig7_top_fa3,2,causal,16,16,4096,16,4096,64,bfloat16,fav3,1084.2560529708862,3223.9038944244385,0.484375,526.9648866893086,443.0690917028759,0.49515140868152085,
+fig7_top_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,flex,5497.951984405518,17237.728118896484,0.49609375,406.2453106144225,323.92859375702125,0.09764925439923623,
+fig7_top_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3928.3199310302734,12596.223831176758,0.49609375,568.568052211119,443.2910294353156,0.13666679940174728,
+fig7_top_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,fav3,3794.3360805511475,10044.927597045898,0.49609375,588.645065759059,555.8818592940513,0.14149271456260054,
+fig7_top_fa3,2,causal,1,16,65536,16,65536,64,bfloat16,flex,20897.663116455078,65048.28643798828,0.4990234375,425.0296569697357,341.3666628375942,0.025690475964140754,
+fig7_top_fa3,2,causal,1,16,65536,16,65536,64,bfloat16,cudnn,15626.527786254883,47632.96127319336,0.4990234375,568.4005242462584,466.17543547804985,0.0343563790589636,
+fig7_top_fa3,2,causal,1,16,65536,16,65536,64,bfloat16,fav3,15036.191940307617,37524.12796020508,0.4990234375,590.716493984466,591.7610260840462,0.035705244661103766,
+fig7_top_fa3,2,causal,512,16,1024,2,1024,64,bfloat16,flex,4158.880233764648,14842.047691345215,0.4375,299.7475732874269,209.98016641445867,0.580906149781835,
+fig7_top_fa3,2,causal,512,16,1024,2,1024,64,bfloat16,cudnn,3227.519989013672,13538.751602172852,0.4375,386.24524771571265,230.19372359707248,0.748537301774637,
+fig7_top_fa3,2,causal,512,16,1024,2,1024,64,bfloat16,fav3,3146.048069000244,12207.551956176758,0.4375,396.2476829097373,255.29571001195703,0.7679218661041419,
+fig7_top_fa3,2,causal,128,16,4096,2,4096,64,bfloat16,flex,11610.400199890137,39726.593017578125,0.484375,393.69176480335733,287.6485621826085,0.20808232812016766,
+fig7_top_fa3,2,causal,128,16,4096,2,4096,64,bfloat16,cudnn,9156.671524047852,30202.592849731445,0.484375,499.1900094661639,378.35484584965394,0.26384249971784557,
+fig7_top_fa3,2,causal,128,16,4096,2,4096,64,bfloat16,fav3,8812.671661376953,24557.53517150879,0.484375,518.6757342612499,465.32753723499684,0.27414150859474096,
+fig7_top_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,flex,42638.62228393555,139662.75024414062,0.49609375,419.05992117188947,319.8443690595595,0.056660346291493975,
+fig7_top_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32582.111358642578,101422.72186279297,0.49609375,548.403309303784,440.4372453481488,0.07414863565491941,
+fig7_top_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,fav3,31095.359802246094,80245.18585205078,0.49609375,574.6239248176618,556.673198007409,0.07769387842315598,
+fig7_top_fa3,2,causal,8,16,65536,2,65536,64,bfloat16,flex,166289.0625,557289.6728515625,0.4990234375,427.3102007947636,318.7615711738411,0.014528430599577168,
+fig7_top_fa3,2,causal,8,16,65536,2,65536,64,bfloat16,cudnn,127635.81085205078,387712.2802734375,0.4990234375,556.7168979653667,458.1813389863123,0.01892822310503763,
+fig7_top_fa3,2,causal,8,16,65536,2,65536,64,bfloat16,fav3,122194.39697265625,310168.8232421875,0.4990234375,581.5079451044601,572.7285220359246,0.019771111964655926,
+fig7_bottom,0,noop,4,16,16384,16,16384,64,bfloat16,flex,10628.640174865723,33191.84112548828,0.0,417.024772364918,333.84757361865053,0.05051172145892902,
+fig7_bottom,0,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7524.928092956543,23256.671905517578,0.0,589.0297149312039,476.4660940609933,0.07134565345581442,
+fig7_bottom,0,noop,4,16,16384,16,16384,64,bfloat16,fav2,12804.224014282227,35014.17541503906,0.0,346.16750257789596,316.4722713681429,0.04192920331612113,
+fig7_bottom,0,causal,4,16,16384,16,16384,64,bfloat16,flex,5494.272232055664,17251.359939575195,0.49609375,406.5173907140631,323.67262921171755,0.0977146543390573,
+fig7_bottom,0,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3924.4160652160645,12562.911987304688,0.49609375,569.1336429500195,444.46646086215054,0.1368027505438422,
+fig7_bottom,0,causal,4,16,16384,16,16384,64,bfloat16,fav2,6748.832225799561,18364.255905151367,0.49609375,330.94869407327525,304.05767911095637,0.07955019387615535,
+fig7_bottom,0,alibi,4,16,16384,16,16384,64,bfloat16,flex,6746.431827545166,18542.783737182617,0.49609375,331.06644649231015,301.1302460440818,0.07957849804514397,
+fig7_bottom,0,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19370.431900024414,38873.53515625,0.49609375,115.30549360880204,143.63995985125246,0.027716001107818532,
+fig7_bottom,0,alibi,4,16,16384,16,16384,64,bfloat16,fav2,7792.191982269287,19145.151138305664,0.49609375,286.63529039457035,291.6557298912064,0.06889857349788363,
+fig7_bottom,0,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,618.2720065116882,2433.5360527038574,0.9615478515625,275.6643374517361,175.09042330668598,0.8683409669945177,
+fig7_bottom,0,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19588.064193725586,38841.087341308594,0.9615478515625,8.700989610529948,10.97005482508319,0.02740806374179484,
+fig7_bottom,0,sliding_window,4,16,16384,16,16384,64,bfloat16,fav2,873.3760118484497,2404.6080112457275,0.9615478515625,195.14566547263308,177.19680530352264,0.6147076456379239,
+fig7_bottom,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5528.287887573242,17550.912857055664,0.4957275390625,404.3096981834573,318.3795090175963,0.09711341430080096,
+fig7_bottom,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19928.12728881836,38856.38427734375,0.4957275390625,112.16008282675583,143.80779689524908,0.026940359433635166,
+fig7_bottom,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,0,softcap,4,16,16384,16,16384,64,bfloat16,flex,7133.056163787842,22298.463821411133,0.49609375,313.1220560111142,250.41155632247657,0.07526520185352184,
+fig7_bottom,0,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,0,softcap,4,16,16384,16,16384,64,bfloat16,fav2,7774.847984313965,24149.568557739258,0.49609375,287.27471149972337,231.21709258572037,0.06905227125767043,
+fig7_bottom,0,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9452.128410339355,21241.567611694336,0.5,234.4660407185933,260.8332827935791,0.05679894397252745,
+fig7_bottom,0,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,0,document_mask,4,16,16384,16,16384,64,bfloat16,fav2,6896.383762359619,18789.024353027344,0.5,321.35727956904174,294.8800165319546,0.07784817819017485,
+fig7_bottom,0,noop,32,16,16384,2,16384,64,bfloat16,flex,83607.74230957031,269175.6591796875,0.0,424.1144302698997,329.33187666223256,0.028895877789101087,
+fig7_bottom,0,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62466.14456176758,184856.99462890625,0.0,567.6554915393136,479.5497469132716,0.03867565576439728,
+fig7_bottom,0,noop,32,16,16384,2,16384,64,bfloat16,fav2,101073.53973388672,278942.56591796875,0.0,350.82624086517126,317.80063647765246,0.023902587268248402,
+fig7_bottom,0,causal,32,16,16384,2,16384,64,bfloat16,flex,42699.26452636719,139505.88989257812,0.49609375,418.46476494109777,320.20400190527374,0.05657987627651403,
+fig7_bottom,0,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32433.822631835938,101944.41223144531,0.49609375,550.910631041228,438.1833516440756,0.07448764616566089,
+fig7_bottom,0,causal,32,16,16384,2,16384,64,bfloat16,fav2,53523.616790771484,146566.7266845703,0.49609375,333.83651487963004,304.7782074651643,0.045137441168148995,
+fig7_bottom,0,alibi,32,16,16384,2,16384,64,bfloat16,flex,51916.06521606445,151629.0283203125,0.49609375,344.1735736100247,294.6028522889102,0.046535096485941674,
+fig7_bottom,0,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,157157.6690673828,309877.1667480469,0.49609375,113.69561408754969,144.15500406740296,0.015372581677602713,
+fig7_bottom,0,alibi,32,16,16384,2,16384,64,bfloat16,fav2,61146.4958190918,152581.8634033203,0.49609375,292.21850661808526,292.7631321088449,0.039510344323700014,
+fig7_bottom,0,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,5003.2958984375,16895.296096801758,0.9615478515625,272.5172310408041,201.75502348522087,0.48286552565369506,
+fig7_bottom,0,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,153814.30053710938,309114.1662597656,0.9615478515625,8.86448359846128,11.02735245700604,0.015706726198823972,
+fig7_bottom,0,sliding_window,32,16,16384,2,16384,64,bfloat16,fav2,7328.60803604126,18033.023834228516,0.9615478515625,186.04956597685936,189.02602758889057,0.3296559308560077,
+fig7_bottom,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43256.927490234375,140543.0450439453,0.4957275390625,413.3701651002563,318.0720051422127,0.055850455503235044,
+fig7_bottom,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,156554.33654785156,311682.12890625,0.4957275390625,114.2167227855905,143.4243544947232,0.015431824868431946,
+fig7_bottom,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,0,softcap,32,16,16384,2,16384,64,bfloat16,flex,54306.270599365234,182096.89331054688,0.49609375,329.02531320927886,245.3108530345956,0.04448692715106529,
+fig7_bottom,0,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,0,softcap,32,16,16384,2,16384,64,bfloat16,fav2,61856.25457763672,192532.69958496094,0.49609375,288.8654965482501,232.01432447192093,0.039056989798303146,
+fig7_bottom,0,document_mask,32,16,16384,2,16384,64,bfloat16,flex,73478.11126708984,145632.41577148438,0.5,241.29124568052055,304.35574566221607,0.03287943936416976,
+fig7_bottom,0,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,0,document_mask,32,16,16384,2,16384,64,bfloat16,fav2,53730.97610473633,149627.0751953125,0.5,329.9702756809801,296.2302272958456,0.04496324614112192,
+fig7_bottom,1,noop,4,16,16384,16,16384,64,bfloat16,flex,10633.888244628906,33153.59878540039,0.0,416.8189609958308,334.23266341027403,0.05048679275627796,
+fig7_bottom,1,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7681.375980377197,22856.60743713379,0.0,577.0328468226269,484.8057899300194,0.06989254443103522,
+fig7_bottom,1,noop,4,16,16384,16,16384,64,bfloat16,fav2,12806.207656860352,35216.15982055664,0.0,346.11388228563806,314.6571255964061,0.04192270861017903,
+fig7_bottom,1,causal,4,16,16384,16,16384,64,bfloat16,flex,5452.064037322998,17259.424209594727,0.49609375,409.6645227125162,323.5213968503017,0.09847113099273269,
+fig7_bottom,1,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3975.0399589538574,12778.592109680176,0.49609375,561.8854740357912,436.96465003293326,0.13506050694929178,
+fig7_bottom,1,causal,4,16,16384,16,16384,64,bfloat16,fav2,6850.6879806518555,18357.440948486328,0.49609375,326.0281621285395,304.17055649471746,0.07836744477580423,
+fig7_bottom,1,alibi,4,16,16384,16,16384,64,bfloat16,flex,6791.935920715332,18792.959213256836,0.49609375,328.84839281769376,297.121542475392,0.07904534410617,
+fig7_bottom,1,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19405.471801757812,38885.85662841797,0.49609375,115.0972897987299,143.59444572552732,0.027665955122583952,
+fig7_bottom,1,alibi,4,16,16384,16,16384,64,bfloat16,fav2,7769.536018371582,19147.84049987793,0.49609375,287.4711187858195,291.6147661223519,0.06909948171043075,
+fig7_bottom,1,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,620.6079721450806,2412.6079082489014,0.9615478515625,274.6267381176293,176.60924352571666,0.8650725354757364,
+fig7_bottom,1,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19735.807418823242,38826.33590698242,0.9615478515625,8.63585357432325,10.974222718847217,0.027202885628482245,
+fig7_bottom,1,sliding_window,4,16,16384,16,16384,64,bfloat16,fav2,869.3119883537292,2404.5441150665283,0.9615478515625,196.05796920247758,177.20151397106352,0.6175813967741388,
+fig7_bottom,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5592.639923095703,17486.112594604492,0.4957275390625,399.6574852004381,319.5593639242713,0.09599597316875444,
+fig7_bottom,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19969.247817993164,38858.43276977539,0.4957275390625,111.92912360384655,143.80021580763045,0.026884884042365175,
+fig7_bottom,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,1,softcap,4,16,16384,16,16384,64,bfloat16,flex,7093.344211578369,22635.648727416992,0.49609375,314.8750638665272,246.68137840276424,0.0756865726498473,
+fig7_bottom,1,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,1,softcap,4,16,16384,16,16384,64,bfloat16,fav2,7766.240119934082,24156.1279296875,0.49609375,287.5931180540111,231.1543077339645,0.0691288066952734,
+fig7_bottom,1,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9524.255752563477,20999.55177307129,0.5,232.69042561561866,263.8393367493135,0.05636880465494639,
+fig7_bottom,1,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,1,document_mask,4,16,16384,16,16384,64,bfloat16,fav2,6939.263820648193,18799.61585998535,0.5,319.3715042425041,294.71388421467014,0.0773671279657229,
+fig7_bottom,1,noop,32,16,16384,2,16384,64,bfloat16,flex,83610.2066040039,269387.3596191406,0.0,424.1019300875395,329.0730682938151,0.028895026123333452,
+fig7_bottom,1,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62898.36883544922,185152.60314941406,0.0,563.7546831864952,478.7841136530115,0.038409884846463606,
+fig7_bottom,1,noop,32,16,16384,2,16384,64,bfloat16,fav2,101636.19232177734,279385.25390625,0.0,348.88408534149926,317.2970790333358,0.023770263808695898,
+fig7_bottom,1,causal,32,16,16384,2,16384,64,bfloat16,flex,42684.92889404297,139105.0262451172,0.49609375,418.6053053418028,321.1267445810787,0.056598878494024174,
+fig7_bottom,1,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32674.36981201172,102099.00665283203,0.49609375,546.8548527786857,437.5198711271784,0.07393927160339178,
+fig7_bottom,1,causal,32,16,16384,2,16384,64,bfloat16,fav2,53466.11022949219,145714.98107910156,0.49609375,334.1955795267081,306.55972297529684,0.04518598966018228,
+fig7_bottom,1,alibi,32,16,16384,2,16384,64,bfloat16,flex,51973.472595214844,151784.8358154297,0.49609375,343.79341615955644,294.3004417600657,0.0464836960734933,
+fig7_bottom,1,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,157110.68725585938,310182.12890625,0.49609375,113.7296132126595,144.0132750087006,0.015377178638812803,
+fig7_bottom,1,alibi,32,16,16384,2,16384,64,bfloat16,fav2,60991.8098449707,151547.62268066406,0.49609375,292.95962422825824,294.7611017764878,0.03961054951707115,
+fig7_bottom,1,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,5059.328079223633,16821.792602539062,0.9615478515625,269.4990961189515,202.63660011391968,0.4775177782838564,
+fig7_bottom,1,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,154120.69702148438,310161.865234375,0.9615478515625,8.846860744017597,10.990103049013438,0.01567550076459375,
+fig7_bottom,1,sliding_window,32,16,16384,2,16384,64,bfloat16,fav2,7293.216228485107,18044.992446899414,0.9615478515625,186.95240914353266,188.90065323278662,0.3312556529674997,
+fig7_bottom,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43171.93603515625,140876.60217285156,0.4957275390625,414.1839560729184,317.3188979321842,0.05596040682615303,
+fig7_bottom,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,157336.28845214844,311730.95703125,0.4957275390625,113.64907253297949,143.40188915353278,0.01535512962564111,
+fig7_bottom,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,1,softcap,32,16,16384,2,16384,64,bfloat16,flex,54336.89498901367,182802.3681640625,0.49609375,328.8398738425658,244.36414408411278,0.04446185422425172,
+fig7_bottom,1,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,1,softcap,32,16,16384,2,16384,64,bfloat16,fav2,61890.689849853516,192694.27490234375,0.49609375,288.7047750886605,231.81977905466394,0.039035258935730184,
+fig7_bottom,1,document_mask,32,16,16384,2,16384,64,bfloat16,flex,73402.30560302734,145614.013671875,0.5,241.54043735046892,304.39420888843404,0.03291339535117219,
+fig7_bottom,1,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,1,document_mask,32,16,16384,2,16384,64,bfloat16,fav2,53743.5188293457,150080.06286621094,0.5,329.89326683624313,295.3361135931342,0.04495275256671191,
+fig7_bottom,2,noop,4,16,16384,16,16384,64,bfloat16,flex,10628.288269042969,32981.79244995117,0.0,417.0385801806182,335.97372369907094,0.05051339391722605,
+fig7_bottom,2,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7649.119853973389,22869.44007873535,0.0,579.4661783433235,484.5337527079834,0.07018727935360024,
+fig7_bottom,2,noop,4,16,16384,16,16384,64,bfloat16,fav2,12805.536270141602,34758.01467895508,0.0,346.13202883247834,318.80461890676446,0.04192490659308119,
+fig7_bottom,2,causal,4,16,16384,16,16384,64,bfloat16,flex,5476.928234100342,17260.7364654541,0.49609375,407.80472487145613,323.4968009792333,0.09802409106939636,
+fig7_bottom,2,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3929.3439388275146,12460.831642150879,0.49609375,568.4198803718017,448.1075733526382,0.13663118331153218,
+fig7_bottom,2,causal,4,16,16384,16,16384,64,bfloat16,fav2,6850.592136383057,18270.111083984375,0.49609375,326.0327234759654,305.62447066973596,0.07836854118766069,
+fig7_bottom,2,alibi,4,16,16384,16,16384,64,bfloat16,flex,6817.0881271362305,18798.912048339844,0.49609375,327.6350796694587,297.0274564167192,0.07875369981839042,
+fig7_bottom,2,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19376.06430053711,38846.27151489258,0.49609375,115.27197561922245,143.74077128558733,0.02770794438296315,
+fig7_bottom,2,alibi,4,16,16384,16,16384,64,bfloat16,fav2,7775.680065155029,19155.168533325195,0.49609375,287.24397003639695,291.50320548762596,0.0690448819269027,
+fig7_bottom,2,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,628.4160017967224,2414.655923843384,0.9615478515625,271.2145180146635,176.4594505546772,0.8543240631445044,
+fig7_bottom,2,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19634.912490844727,38836.99035644531,0.9615478515625,8.680229317012229,10.971212076151186,0.02734266894493824,
+fig7_bottom,2,sliding_window,4,16,16384,16,16384,64,bfloat16,fav2,865.2480244636536,2404.5119285583496,0.9615478515625,196.9788294467923,177.20388596926864,0.6204821008782926,
+fig7_bottom,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5560.3837966918945,17383.87107849121,0.4957275390625,401.97592270982784,321.43882067520394,0.09655285167894473,
+fig7_bottom,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19836.063385009766,38902.75192260742,0.4957275390625,112.68064453681416,143.63639439586154,0.027065396070760528,
+fig7_bottom,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,2,softcap,4,16,16384,16,16384,64,bfloat16,flex,7175.583839416504,22432.640075683594,0.49609375,311.26626928654525,248.91377075017968,0.0748191260829386,
+fig7_bottom,2,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,2,softcap,4,16,16384,16,16384,64,bfloat16,fav2,7793.791770935059,24307.71255493164,0.49609375,286.57645434887394,229.71281302185466,0.06888443106757382,
+fig7_bottom,2,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9523.648262023926,21034.624099731445,0.5,232.70526837632514,263.3994211434821,0.05637240028496248,
+fig7_bottom,2,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,2,document_mask,4,16,16384,16,16384,64,bfloat16,fav2,6822.527885437012,18816.92886352539,0.5,324.8360669168658,294.4427250601815,0.07869090768334927,
+fig7_bottom,2,noop,32,16,16384,2,16384,64,bfloat16,flex,83608.19244384766,270534.7900390625,0.0,424.11214689984945,327.67735704764664,0.028895722217922155,
+fig7_bottom,2,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62881.8244934082,185225.830078125,0.0,563.9030082451429,478.5948317901977,0.03841999056902772,
+fig7_bottom,2,noop,32,16,16384,2,16384,64,bfloat16,fav2,100952.92663574219,279420.166015625,0.0,351.2453890883211,317.257434398929,0.02393114478708583,
+fig7_bottom,2,causal,32,16,16384,2,16384,64,bfloat16,flex,42677.53601074219,140186.75231933594,0.49609375,418.6778189042236,318.64882732431073,0.056608682923772795,
+fig7_bottom,2,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32700.576782226562,102104.54559326172,0.49609375,546.4165911255639,437.4961366647321,0.07388001502508976,
+fig7_bottom,2,causal,32,16,16384,2,16384,64,bfloat16,fav2,53513.023376464844,146486.78588867188,0.49609375,333.90260100763527,304.9445310849328,0.04514637655592688,
+fig7_bottom,2,alibi,32,16,16384,2,16384,64,bfloat16,flex,51953.857421875,151706.40563964844,0.49609375,343.92321532723537,294.4525911388768,0.04650124598799829,
+fig7_bottom,2,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,156439.1632080078,311196.533203125,0.49609375,114.217804076501,143.54383634409785,0.01544318605685519,
+fig7_bottom,2,alibi,32,16,16384,2,16384,64,bfloat16,fav2,61425.98342895508,152589.01977539062,0.49609375,290.888915337435,292.74940161955465,0.039330572652438486,
+fig7_bottom,2,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,5021.599769592285,16814.495086669922,0.9615478515625,271.5238981362914,202.7245446996701,0.48110546735112536,
+fig7_bottom,2,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,154049.53002929688,309989.2272949219,0.9615478515625,8.85094777024438,10.996223612496614,0.015682742450045414,
+fig7_bottom,2,sliding_window,32,16,16384,2,16384,64,bfloat16,fav2,7307.328224182129,18050.207138061523,0.9615478515625,186.59136451648956,188.84607997723364,0.33061592826842,
+fig7_bottom,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43255.19943237305,139772.5067138672,0.4957275390625,413.38667935918505,319.8254735277271,0.055852686745258145,
+fig7_bottom,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,156380.859375,311518.49365234375,0.4957275390625,114.34342623408416,143.49969281698108,0.01544894377518828,
+fig7_bottom,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav2,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom,2,softcap,32,16,16384,2,16384,64,bfloat16,flex,54227.745056152344,182774.74975585938,0.49609375,329.5017647272942,244.40106903512782,0.0445513473130468,
+fig7_bottom,2,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom,2,softcap,32,16,16384,2,16384,64,bfloat16,fav2,61580.41763305664,192199.23400878906,0.49609375,290.159410734368,232.4168692104011,0.03923193763309465,
+fig7_bottom,2,document_mask,32,16,16384,2,16384,64,bfloat16,flex,73477.24914550781,145849.76196289062,0.5,241.29407679345516,303.9021929017452,0.03287982514445701,
+fig7_bottom,2,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom,2,document_mask,32,16,16384,2,16384,64,bfloat16,fav2,53693.023681640625,149671.78344726562,0.5,330.2035121547891,296.14174077331586,0.044995028000743426,
+fig7_bottom_fa3,0,noop,4,16,16384,16,16384,64,bfloat16,flex,10579.584121704102,32951.168060302734,0.0,418.9584579585584,336.2859733348765,0.05074593725273237,
+fig7_bottom_fa3,0,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7711.423873901367,22918.655395507812,0.0,574.784413611744,483.4932692365514,0.06962020513708138,
+fig7_bottom_fa3,0,noop,4,16,16384,16,16384,64,bfloat16,fav3,7486.944198608398,19136.09504699707,0.0,592.0180693073488,579.0635757434163,0.07170761498393276,
+fig7_bottom_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,flex,5499.263763427734,17183.20083618164,0.49609375,406.14840599241074,324.9565131871438,0.09762596141876348,
+fig7_bottom_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3956.928014755249,12582.528114318848,0.49609375,564.4573778747782,443.7735388618503,0.13567871591245195,
+fig7_bottom_fa3,0,causal,4,16,16384,16,16384,64,bfloat16,fav3,3769.0560817718506,9921.855926513672,0.49609375,592.593254966377,562.7770722006469,0.14244174147380015,
+fig7_bottom_fa3,0,alibi,4,16,16384,16,16384,64,bfloat16,flex,7302.1440505981445,18400.543212890625,0.49609375,305.8714257307817,303.45805363008174,0.07352236661998239,
+fig7_bottom_fa3,0,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19293.05648803711,38863.040924072266,0.49609375,115.76792993027927,143.67874711680957,0.027827157005054812,
+fig7_bottom_fa3,0,alibi,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,0,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,629.7919750213623,2380.8319568634033,0.9615478515625,270.6219669347468,178.9663719741671,0.8524575308883374,
+fig7_bottom_fa3,0,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19891.48712158203,38810.68801879883,0.9615478515625,8.568265509675212,10.978647361098425,0.026989983640665124,
+fig7_bottom_fa3,0,sliding_window,4,16,16384,16,16384,64,bfloat16,fav3,490.30399322509766,1631.7440271377563,0.9615478515625,347.6119823518414,261.12481523673955,1.0949756057840705,
+fig7_bottom_fa3,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5603.744029998779,17242.847442626953,0.4957275390625,398.8655433457561,324.06776414584397,0.09580575221243948,
+fig7_bottom_fa3,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19971.391677856445,38862.97607421875,0.4957275390625,111.91710839932315,143.78340473896225,0.026881998042993818,
+fig7_bottom_fa3,0,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,0,softcap,4,16,16384,16,16384,64,bfloat16,flex,7185.984134674072,22103.456497192383,0.49609375,310.81577273052295,252.62080751167866,0.0747108401491552,
+fig7_bottom_fa3,0,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,0,softcap,4,16,16384,16,16384,64,bfloat16,fav3,5678.336143493652,12677.472114562988,0.49609375,393.3400832930976,440.45003441228096,0.09454722271332194,
+fig7_bottom_fa3,0,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9546.463966369629,20730.815887451172,0.5,232.14911118328845,267.2595155887614,0.05623767228277338,
+fig7_bottom_fa3,0,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,0,document_mask,4,16,16384,16,16384,64,bfloat16,fav3,3851.9039154052734,10019.583702087402,0.5,575.3526498603808,552.9678653900295,0.139378064404162,
+fig7_bottom_fa3,0,noop,32,16,16384,2,16384,64,bfloat16,flex,84076.79748535156,269715.33203125,0.0,421.7483426620044,328.67291718947956,0.028734670875409093,
+fig7_bottom_fa3,0,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62404.19387817383,185277.31323242188,0.0,568.2190217054955,478.46184426387384,0.03871405035239112,
+fig7_bottom_fa3,0,noop,32,16,16384,2,16384,64,bfloat16,fav3,63276.031494140625,159906.63146972656,0.0,560.3899163470695,554.3742881371547,0.03818063565228035,
+fig7_bottom_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,flex,42748.70300292969,140727.6153564453,0.49609375,417.9808143409508,317.42415388632605,0.0565144421769809,
+fig7_bottom_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32478.111267089844,102266.52526855469,0.49609375,550.1593841539004,436.8031877063826,0.0743860714107491,
+fig7_bottom_fa3,0,causal,32,16,16384,2,16384,64,bfloat16,fav3,31243.488311767578,80479.04205322266,0.49609375,571.8995751973741,555.0556156398889,0.07732552395854166,
+fig7_bottom_fa3,0,alibi,32,16,16384,2,16384,64,bfloat16,flex,55644.447326660156,146943.5272216797,0.49609375,321.1126815275796,303.996678707529,0.04341707430064624,
+fig7_bottom_fa3,0,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,155764.73999023438,310529.78515625,0.49609375,114.71233922583659,143.85204372740964,0.015510051274450593,
+fig7_bottom_fa3,0,alibi,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,0,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,4951.072216033936,16551.776885986328,0.9615478515625,275.3917302810463,205.94229153040405,0.48795876904725816,
+fig7_bottom_fa3,0,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,153867.8436279297,309148.8952636719,0.9615478515625,8.861398926321886,11.026113672160218,0.015701260556052067,
+fig7_bottom_fa3,0,sliding_window,32,16,16384,2,16384,64,bfloat16,fav3,3838.7200832366943,12296.607971191406,0.9615478515625,355.1924377800297,277.2074110832805,0.6293553714817801,
+fig7_bottom_fa3,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43501.72805786133,139372.0703125,0.4957275390625,411.0439758757273,320.74437902577887,0.0555361640067862,
+fig7_bottom_fa3,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,156412.1551513672,311990.72265625,0.4957275390625,114.32054779287212,143.28249175272228,0.015445852668304484,
+fig7_bottom_fa3,0,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,0,softcap,32,16,16384,2,16384,64,bfloat16,flex,55281.44073486328,179880.0048828125,0.49609375,323.22127382464265,248.3341284211197,0.043702173313229134,
+fig7_bottom_fa3,0,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,0,softcap,32,16,16384,2,16384,64,bfloat16,fav3,45894.87838745117,103098.46496582031,0.49609375,389.32748753223854,433.2784610107369,0.05264027684319072,
+fig7_bottom_fa3,0,document_mask,32,16,16384,2,16384,64,bfloat16,flex,74843.17016601562,145567.2607421875,0.5,236.89035296822007,304.4919734611331,0.032279753765654985,
+fig7_bottom_fa3,0,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,0,document_mask,32,16,16384,2,16384,64,bfloat16,fav3,32563.007354736328,80485.56518554688,0.5,544.4713630023243,550.7082219344277,0.0741921370370173,
+fig7_bottom_fa3,1,noop,4,16,16384,16,16384,64,bfloat16,flex,10700.896263122559,32957.374572753906,0.0,414.208879376484,336.22264416780195,0.05017064914928344,
+fig7_bottom_fa3,1,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7564.640045166016,22860.767364501953,0.0,585.9374964317585,484.71757080589197,0.07097111148640486,
+fig7_bottom_fa3,1,noop,4,16,16384,16,16384,64,bfloat16,fav3,7586.656093597412,19419.519424438477,0.0,584.2371388381015,570.6122474758622,0.07076515732050649,
+fig7_bottom_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,flex,5507.232189178467,17202.07977294922,0.49609375,405.56074901595565,324.5998799459517,0.09748470621139489,
+fig7_bottom_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3928.6720752716064,12476.799964904785,0.49609375,568.5170889437462,447.5340668141113,0.13665454935250196,
+fig7_bottom_fa3,1,causal,4,16,16384,16,16384,64,bfloat16,fav3,3830.847978591919,9775.424003601074,0.49609375,583.0346764292538,571.2072465668026,0.14014414432528183,
+fig7_bottom_fa3,1,alibi,4,16,16384,16,16384,64,bfloat16,flex,7373.695850372314,18319.77653503418,0.49609375,302.9033549756768,304.7959137733872,0.07280893094782208,
+fig7_bottom_fa3,1,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19378.400802612305,38853.759765625,0.49609375,115.25807698986753,143.71306825395405,0.02770460356706149,
+fig7_bottom_fa3,1,alibi,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,1,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,631.8399906158447,2414.30401802063,0.9615478515625,269.74478597639745,176.4851710553543,0.8496944162662452,
+fig7_bottom_fa3,1,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19792.064666748047,38815.13595581055,0.9615478515625,8.611306900504562,10.977389286619651,0.02712556375697266,
+fig7_bottom_fa3,1,sliding_window,4,16,16384,16,16384,64,bfloat16,fav3,490.1120066642761,1629.472017288208,0.9615478515625,347.7481488364094,261.48890749845674,1.0954045293727184,
+fig7_bottom_fa3,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5594.5281982421875,17168.86329650879,0.4957275390625,399.5225920924459,325.4642384726928,0.09596357243649001,
+fig7_bottom_fa3,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19977.50473022461,38854.75158691406,0.4957275390625,111.88286212313514,143.81383974983228,0.026873772237818606,
+fig7_bottom_fa3,1,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,1,softcap,4,16,16384,16,16384,64,bfloat16,flex,7220.287799835205,22093.759536743164,0.49609375,309.3390836441419,252.73168289144445,0.07435588814233327,
+fig7_bottom_fa3,1,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,1,softcap,4,16,16384,16,16384,64,bfloat16,fav3,5689.216136932373,12491.29581451416,0.49609375,392.5878641081675,447.01471424861757,0.09436641165991648,
+fig7_bottom_fa3,1,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9636.44790649414,20812.639236450195,0.5,229.98133194311868,266.2088046064161,0.055712531962964794,
+fig7_bottom_fa3,1,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,1,document_mask,4,16,16384,16,16384,64,bfloat16,fav3,3888.7360095977783,10353.055953979492,0.5,569.9032074345482,535.1567533748669,0.13805794753743902,
+fig7_bottom_fa3,1,noop,32,16,16384,2,16384,64,bfloat16,flex,84270.27130126953,269380.2795410156,0.0,420.78006215273456,329.0817172678095,0.028668699728792782,
+fig7_bottom_fa3,1,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62877.88772583008,185360.93139648438,0.0,563.938314060277,478.24600535602036,0.03842239603426669,
+fig7_bottom_fa3,1,noop,32,16,16384,2,16384,64,bfloat16,fav3,62828.4797668457,159514.404296875,0.0,564.3817919415533,555.7374293575109,0.038452611187878356,
+fig7_bottom_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,flex,42725.63171386719,141479.43115234375,0.49609375,418.2065185799149,315.7373751726453,0.05654495924552662,
+fig7_bottom_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32696.35009765625,102293.85375976562,0.49609375,546.4872268560896,436.6864927962055,0.07388956555652915,
+fig7_bottom_fa3,1,causal,32,16,16384,2,16384,64,bfloat16,fav3,31203.039169311523,80835.29663085938,0.49609375,572.640940397802,552.6093933563525,0.07742576262815061,
+fig7_bottom_fa3,1,alibi,32,16,16384,2,16384,64,bfloat16,flex,55658.40148925781,146963.5772705078,0.49609375,321.03217510895615,303.9552048378473,0.04340618917103247,
+fig7_bottom_fa3,1,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,155709.82360839844,309752.86865234375,0.49609375,114.75279644604424,144.21285080364018,0.015515521423207713,
+fig7_bottom_fa3,1,alibi,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,1,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,4956.704139709473,16550.655364990234,0.9615478515625,275.07882372820376,205.95624678467294,0.4874043388318118,
+fig7_bottom_fa3,1,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,153837.1124267578,308932.4951171875,0.9615478515625,8.863169119669728,11.033837212582549,0.01570439711126419,
+fig7_bottom_fa3,1,sliding_window,32,16,16384,2,16384,64,bfloat16,fav3,3850.464105606079,12368.127822875977,0.9615478515625,354.1090909884958,275.604433396563,0.6274358201346547,
+fig7_bottom_fa3,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43460.289001464844,140089.37072753906,0.4957275390625,411.43590319349494,319.1020697270663,0.05558911731853809,
+fig7_bottom_fa3,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,156344.2840576172,311891.2658691406,0.4957275390625,114.37017583436764,143.32818208726573,0.015452557914491244,
+fig7_bottom_fa3,1,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,1,softcap,32,16,16384,2,16384,64,bfloat16,flex,55301.92184448242,179942.9473876953,0.49609375,323.1015685753557,248.24726326570445,0.04368598817946941,
+fig7_bottom_fa3,1,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,1,softcap,32,16,16384,2,16384,64,bfloat16,fav3,45719.6159362793,102450.97351074219,0.49609375,390.819942977809,436.01678639272495,0.05284206908840034,
+fig7_bottom_fa3,1,document_mask,32,16,16384,2,16384,64,bfloat16,flex,74838.4017944336,145423.03466796875,0.5,236.90544657257382,304.7939591958119,0.03228181048863197,
+fig7_bottom_fa3,1,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,1,document_mask,32,16,16384,2,16384,64,bfloat16,fav3,32543.45703125,80778.33557128906,0.5,544.7984515247734,548.7122528738269,0.07423670760239463,
+fig7_bottom_fa3,2,noop,4,16,16384,16,16384,64,bfloat16,flex,10540.99178314209,32705.726623535156,0.0,420.4923351292828,338.80964490500156,0.050931726638721274,
+fig7_bottom_fa3,2,noop,4,16,16384,16,16384,64,bfloat16,cudnn,7583.744049072266,23089.344024658203,0.0,584.4614771794975,479.91903156044884,0.07079233008472596,
+fig7_bottom_fa3,2,noop,4,16,16384,16,16384,64,bfloat16,fav3,7203.264236450195,19274.335861206055,0.0,615.3330079220184,574.9103732275955,0.07453161433163982,
+fig7_bottom_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,flex,5534.592151641846,17183.616638183594,0.49609375,403.55588098491114,324.94865002471556,0.0970027957418211,
+fig7_bottom_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,cudnn,3924.000024795532,12440.57559967041,0.49609375,569.1939851005434,448.83719281187706,0.1368172549968255,
+fig7_bottom_fa3,2,causal,4,16,16384,16,16384,64,bfloat16,fav3,3732.991933822632,9848.544120788574,0.49609375,598.3182528232386,566.966341485294,0.14381786018225795,
+fig7_bottom_fa3,2,alibi,4,16,16384,16,16384,64,bfloat16,flex,7242.208003997803,18309.343338012695,0.49609375,308.40279793331905,304.96959536103543,0.07413083298679624,
+fig7_bottom_fa3,2,alibi,4,16,16384,16,16384,64,bfloat16,cudnn,19375.776290893555,38838.687896728516,0.49609375,115.2736890700856,143.76883801963703,0.027708356245438524,
+fig7_bottom_fa3,2,alibi,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,2,sliding_window,4,16,16384,16,16384,64,bfloat16,flex,632.095992565155,2384.3839168548584,0.9615478515625,269.6355380269744,178.69977002782173,0.8493502858976923,
+fig7_bottom_fa3,2,sliding_window,4,16,16384,16,16384,64,bfloat16,cudnn,19748.384475708008,38867.29431152344,0.9615478515625,8.630353700559583,10.962658068886276,0.02718556105996374,
+fig7_bottom_fa3,2,sliding_window,4,16,16384,16,16384,64,bfloat16,fav3,491.90399050712585,1634.0479850769043,0.9615478515625,346.4813181618843,260.75663719260154,1.0914140205419267,
+fig7_bottom_fa3,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,flex,5597.472190856934,17189.599990844727,0.4957275390625,399.31246303410677,325.0716143026085,0.09591310035929074,
+fig7_bottom_fa3,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,cudnn,19854.496002197266,38923.23303222656,0.4957275390625,112.57603351143442,143.56081401597675,0.027040268961780013,
+fig7_bottom_fa3,2,prefix_lm,4,16,16384,16,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,2,softcap,4,16,16384,16,16384,64,bfloat16,flex,7230.527877807617,22166.431427001953,0.49609375,308.90098888951786,251.90311067924645,0.07425058323166106,
+fig7_bottom_fa3,2,softcap,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,2,softcap,4,16,16384,16,16384,64,bfloat16,fav3,5807.2638511657715,12362.015724182129,0.49609375,384.6074965578902,451.6895265063597,0.0924481693546999,
+fig7_bottom_fa3,2,document_mask,4,16,16384,16,16384,64,bfloat16,flex,9698.399543762207,20675.039291381836,0.5,228.51225243255854,267.9805215243049,0.055356650298584914,
+fig7_bottom_fa3,2,document_mask,4,16,16384,16,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,2,document_mask,4,16,16384,16,16384,64,bfloat16,fav3,3859.3599796295166,10025.471687316895,0.5,574.241101227553,552.6431059447539,0.13910879390202352,
+fig7_bottom_fa3,2,noop,32,16,16384,2,16384,64,bfloat16,flex,84266.17431640625,269060.36376953125,0.0,420.8005202969353,329.4729990976048,0.02867009358854483,
+fig7_bottom_fa3,2,noop,32,16,16384,2,16384,64,bfloat16,cudnn,62876.705169677734,184952.45361328125,0.0,563.9489203527193,479.3022382649497,0.038423118665019934,
+fig7_bottom_fa3,2,noop,32,16,16384,2,16384,64,bfloat16,fav3,64086.68518066406,159082.74841308594,0.0,553.3013588675141,557.2453699331984,0.03769767615830628,
+fig7_bottom_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,flex,42720.35217285156,139921.9512939453,0.49609375,418.258202106748,319.25186734365514,0.05655194728322715,
+fig7_bottom_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,cudnn,32131.00814819336,101888.83209228516,0.49609375,556.1026162258366,438.42237972165714,0.07518964524416395,
+fig7_bottom_fa3,2,causal,32,16,16384,2,16384,64,bfloat16,fav3,31091.6805267334,80742.37060546875,0.49609375,574.6919237067464,553.2453889821071,0.07770307243195596,
+fig7_bottom_fa3,2,alibi,32,16,16384,2,16384,64,bfloat16,flex,55952.28958129883,147157.5927734375,0.49609375,319.34596111963475,303.55446423844444,0.04317819917788463,
+fig7_bottom_fa3,2,alibi,32,16,16384,2,16384,64,bfloat16,cudnn,156712.0361328125,310561.5234375,0.49609375,114.01892371585845,143.837342561046,0.015416295797168527,
+fig7_bottom_fa3,2,alibi,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.49609375,nan,nan,nan,TypeError: flash_attn_func() got an unexpected keyword argument 'alibi_slopes'
+fig7_bottom_fa3,2,sliding_window,32,16,16384,2,16384,64,bfloat16,flex,4949.79190826416,16615.360260009766,0.9615478515625,275.46296280527065,205.15419512173713,0.4880849839296047,
+fig7_bottom_fa3,2,sliding_window,32,16,16384,2,16384,64,bfloat16,cudnn,153897.85766601562,308787.9333496094,0.9615478515625,8.859670725754947,11.039002799829815,0.01569819840665328,
+fig7_bottom_fa3,2,sliding_window,32,16,16384,2,16384,64,bfloat16,fav3,3873.0239868164062,12353.952407836914,0.9615478515625,352.04644974088393,275.9206728558897,0.6237810848121975,
+fig7_bottom_fa3,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,flex,43542.97637939453,140766.69311523438,0.4957275390625,410.6545933508976,317.56665697421346,0.055483554522085095,
+fig7_bottom_fa3,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,cudnn,156432.63244628906,311816.89453125,0.4957275390625,114.30558304072176,143.36236724158616,0.015443830780189054,
+fig7_bottom_fa3,2,prefix_lm,32,16,16384,2,16384,64,bfloat16,fav3,nan,nan,0.4957275390625,nan,nan,nan,
+fig7_bottom_fa3,2,softcap,32,16,16384,2,16384,64,bfloat16,flex,55367.13409423828,180091.3543701172,0.49609375,322.7210146505204,248.04269138403575,0.043634534160427306,
+fig7_bottom_fa3,2,softcap,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.49609375,nan,nan,nan,
+fig7_bottom_fa3,2,softcap,32,16,16384,2,16384,64,bfloat16,fav3,45898.27346801758,101810.43243408203,0.49609375,389.2986891028639,438.7599891777512,0.05263638305879716,
+fig7_bottom_fa3,2,document_mask,32,16,16384,2,16384,64,bfloat16,flex,74921.05865478516,144897.59826660156,0.5,236.64407999866967,305.8992214154357,0.032246195494004766,
+fig7_bottom_fa3,2,document_mask,32,16,16384,2,16384,64,bfloat16,cudnn,nan,nan,0.5,nan,nan,nan,
+fig7_bottom_fa3,2,document_mask,32,16,16384,2,16384,64,bfloat16,fav3,32623.233795166016,80181.95343017578,0.5,543.4662029278994,552.7934977702729,0.07405516936699211,
+=====END raw.csv=====
+=====BEGIN numeric.csv=====
+attn_type,dtype,implementation,rmse,error
+noop,bfloat16,flex,8.26811350944687e-05,
+noop,bfloat16,sdpa_math,6.109276657357769e-05,
+noop,bfloat16,sdpa_efficient,8.25594200639698e-05,
+noop,bfloat16,sdpa_flash,8.270122252121636e-05,
+noop,bfloat16,sdpa_cudnn,8.288722859061835e-05,
+noop,bfloat16,flash_attn_3_pkg,8.275511920167532e-05,
+noop,float16,flex,1.0334966366083703e-05,
+noop,float16,sdpa_math,7.63251812902365e-06,
+noop,float16,sdpa_efficient,1.0321501116975901e-05,
+noop,float16,sdpa_flash,1.033616370955013e-05,
+noop,float16,sdpa_cudnn,1.0359603887562413e-05,
+noop,float16,flash_attn_3_pkg,1.0342172698091456e-05,
+causal,bfloat16,flex,0.00018701738104673883,
+causal,bfloat16,sdpa_math,0.00014822062749347958,
+causal,bfloat16,sdpa_efficient,0.00018650868962853098,
+causal,bfloat16,sdpa_flash,0.00018703063036107503,
+causal,bfloat16,sdpa_cudnn,0.00018775219705427688,
+causal,bfloat16,flash_attn_3_pkg,0.0001870306104827094,
+causal,float16,flex,2.330400247833139e-05,
+causal,float16,sdpa_math,1.844272512695677e-05,
+causal,float16,sdpa_efficient,2.3245099852287905e-05,
+causal,float16,sdpa_flash,2.330087703374707e-05,
+causal,float16,sdpa_cudnn,2.3399708186682054e-05,
+causal,float16,flash_attn_3_pkg,2.3301271736898228e-05,
+=====END numeric.csv=====
+=====BEGIN env.json=====
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3.post2",
+  "flash_attn_3": "missing (ModuleNotFoundError)",
+  "numpy": "2.5.5",
+  "attn_gym": "0.0.4",
+  "driver": "580.159.04, 700.00 W"
+}
+=====END env.json=====
+=====BEGIN env_fa3.json=====
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.11.0-1016-nvidia-x86_64-with-glibc2.39",
+  "torch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "gpu_memory_gb": 79.2,
+  "triton": "3.5.1",
+  "flash_attn": "missing (ModuleNotFoundError)",
+  "flash_attn_3": "3.0.1",
+  "numpy": "2.5.5",
+  "attn_gym": "0.0.4",
+  "driver": "580.159.04, 700.00 W"
+}
+=====END env_fa3.json=====

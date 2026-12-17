@@ -1,0 +1,10 @@
+# Environment of the reproduction (Linux x86_64, NVIDIA GPU).
+# PyTorch 2.8.0 is the newest release that FlashAttention ships prebuilt packages for;
+# run.sh adds that package (flash-attn 2.8.3.post2) from its GitHub release.
+torch==2.8.0
+attn-gym==0.0.4
+numpy<3
+tabulate
+tqdm
+einops
+matplotlib
